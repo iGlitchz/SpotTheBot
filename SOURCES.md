@@ -12,6 +12,10 @@ The leaderboard starter handles are fictional. The mix of nicknames, capitalizat
 
 The video catalog uses the benchmark’s original clips. Its messenger versions are alternate encodes of those clips.
 
+## Email excerpts
+
+The expanded email catalog includes short, credited excerpts from issues published by [USGS Sound Waves](https://www.usgs.gov/sound-waves-newsletter), [The National Map Corps](https://www.usgs.gov/national-map-corps-newsletter), [EPA Pollution Prevention](https://www.epa.gov/p2/p2-news-archive), [NOAA Fisheries](https://www.fisheries.noaa.gov/resource/outreach-materials/west-coast-region-recreational-fisheries-newsletters), and [NIST Smart Connected Systems](https://www.nist.gov/ctl/smart-connected-systems-division/smart-connected-systems-division-newsletters). The quiz displays shortened excerpts and uses edited subject lines and generic sender labels. The issue link and available page number appear after each answer. The AI examples are fictional messages written for the quiz.
+
 ## Original images
 
 | Asset | Credit and license |

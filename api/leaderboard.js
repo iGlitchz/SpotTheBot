@@ -6,7 +6,7 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { runInNewContext } = require('node:vm');
 const path = require('node:path');
 const { get, put, BlobPreconditionFailedError } = require('@vercel/blob');
-const { categories, makeRoundDeck, validVideoRotation, roundDeckAt, rankedScores } = require('../quiz.js');
+const { categories, makeRoundDeck, validRotation, roundDeckAt, rankedScores } = require('../quiz.js');
 
 const catalogSource = ['questions.js', 'media-catalog.js', 'email-catalog.js']
   .map(file => readFileSync(path.join(__dirname, '..', file), 'utf8')).join('\n');
@@ -27,7 +27,7 @@ function sign(payload, secret) {
 }
 
 function issueRound(category, secret, rotation) {
-  const { seed, position } = category === 'videos' && validVideoRotation(rotation)
+  const { seed, position } = validRotation(rotation)
     ? rotation : { seed: randomInt(0x100000000), position: 0 };
   const claims = { category, seed, position, id: randomUUID(), expires: Date.now() + roundLifetime, version: catalogVersion };
   const payload = Buffer.from(JSON.stringify(claims)).toString('base64url');

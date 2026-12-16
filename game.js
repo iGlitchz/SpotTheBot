@@ -32,12 +32,11 @@ const shareStatus = document.querySelector('#share-status');
 const leaderboardStatus = document.querySelector('#leaderboard-status');
 const leaderboardEndpoint = /^https?:$/.test(window.location.protocol) ? 'api/leaderboard' : '';
 const playerScores = readPlayerScores();
-const videoRotationKey = 'spot-bot-video-rotation-v1';
+const rotations = new Map();
 let sharedBoard;
 let boardRequest;
 let round;
 let lastQuip;
-let videoRotation;
 
 function icon(name, className = '') {
   return `<svg aria-hidden="true" class="${className}"><use href="#${name}"/></svg>`;
@@ -113,33 +112,40 @@ function refreshSharedBoard() {
   }).finally(() => { boardRequest = undefined; });
 }
 
-function readVideoRotation() {
+function rotationKey(category) {
+  return `spot-bot-${category.singular.toLowerCase()}-rotation-v1`;
+}
+
+function readRotation(category) {
+  const current = rotations.get(category.id);
   try {
-    const saved = JSON.parse(localStorage.getItem(videoRotationKey));
-    if (saved?.size === questions.videos.length && validVideoRotation(saved)) {
-      if (videoRotation?.seed === saved.seed && videoRotation.position > saved.position) return videoRotation;
+    const saved = JSON.parse(localStorage.getItem(rotationKey(category)));
+    if (saved?.size === questions[category.id].length && validRotation(saved)) {
+      if (current?.seed === saved.seed && current.position > saved.position) return current;
       return saved;
     }
   } catch {
     // Keep rotating within the open page when browser storage is unavailable.
   }
-  return videoRotation;
+  return current;
 }
 
-function rememberVideo() {
+function rememberQuestion() {
+  const { category, seed } = round;
   const position = round.startPosition + round.number;
-  const saved = readVideoRotation();
-  if (saved?.seed === round.seed && saved.position >= position) return;
-  videoRotation = { seed: round.seed, position, size: questions.videos.length };
+  const saved = readRotation(category);
+  if (saved?.seed === seed && saved.position >= position) return;
+  const next = { seed, position, size: questions[category.id].length };
+  rotations.set(category.id, next);
   try {
-    localStorage.setItem(videoRotationKey, JSON.stringify(videoRotation));
+    localStorage.setItem(rotationKey(category), JSON.stringify(next));
   } catch {
     // The in-memory position still carries over to the next round.
   }
 }
 
 async function start(category) {
-  const rotation = category.id === 'videos' ? readVideoRotation() : undefined;
+  const rotation = readRotation(category);
   const activeRound = { category, seed: rotation?.seed, startPosition: rotation?.position ?? 0, number: 1, lives: 3, score: 0, answers: [], answered: false };
   round = activeRound;
   home.hidden = true;
@@ -183,7 +189,7 @@ function renderStats() {
 
 function renderQuestion() {
   round.answered = false;
-  if (round.category.id === 'videos') rememberVideo();
+  rememberQuestion();
   renderStats();
   document.querySelector('#question-count').textContent = `Question ${round.number}`;
   reveal.hidden = true;
