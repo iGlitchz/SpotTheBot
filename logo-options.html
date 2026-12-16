@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spot the Bot logo options</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .study { width: min(930px, calc(100% - 34px)); margin: 30px auto 45px; }
+    .study > h1 { margin: 6px 0 24px; font: 750 clamp(2.55rem, 7.2vw, 5.1rem)/1.01 var(--display); letter-spacing: -.05em; }
+    .directions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .direction { min-width: 0; overflow: hidden; border: 1.5px solid var(--ink); border-radius: 15px; background: var(--surface); }
+    .wordmark-preview { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 26px 10px; min-height: 127px; color: var(--tile-ink); background: var(--tile); }
+    .wordmark-preview strong { font: 780 clamp(1.75rem, 4.3vw, 3rem)/1 var(--display); letter-spacing: -.047em; white-space: nowrap; }
+    .symbol-preview { display: block; flex: none; width: clamp(47px, 9vw, 68px); aspect-ratio: 1; border-radius: 16%; padding: 8px; background: var(--tile-ink); color: #fffdf8; }
+    .direction-detail { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 11px; align-items: center; padding: 13px 14px 16px; border-top: 1.5px solid var(--ink); }
+    .direction-detail h2 { font: 740 1.3rem/1.16 var(--display); letter-spacing: -.045em; }
+    .direction-detail p { grid-column: 1; color: var(--muted); font-size: .94rem; line-height: 1.35; }
+    .small-preview { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: 5px; }
+    .small-preview .symbol-preview { width: 30px; height: 30px; padding: 4px; }
+    .small-preview .symbol-preview:last-child { width: 20px; height: 20px; padding: 2px; }
+    @media (max-width: 580px) { .directions { grid-template-columns: 1fr; gap: 15px; } .wordmark-preview { min-height: 103px; } }
+  </style>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo-split" viewBox="0 0 48 48">
+      <path d="M23 9C14 9 7 16 3.5 24 7 32 14 39 23 39M28 9h7v5h6v5h4v10h-4v5h-6v5h-7" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+      <path d="M23 17a7 7 0 1 0 0 14V17ZM29 19h8v10h-8z" fill="currentColor"/>
+      <path d="M25.5 6.5v35" stroke="currentColor" stroke-width="1.2" opacity=".5" stroke-dasharray="2.2 2.4"/>
+    </symbol>
+    <symbol id="logo-frame" viewBox="0 0 48 48">
+      <path d="M4 15V7h8m24 0h8v8m0 18v8h-8m-24 0H4v-8" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+      <path d="M24 14v-3l4-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <rect x="10" y="15" width="28" height="20" rx="6" fill="currentColor"/>
+      <path d="M15.5 23.5h5.5v4h-5.5zm11.5 0h5.5v4H27z" fill="#2c321d"/>
+      <circle cx="28.5" cy="7.5" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="logo-glitch" viewBox="0 0 48 48">
+      <path d="M12 6h22v7H17v6h14l5 5v11l-6 7H9v-8h19v-6H14l-6-5V12Z" fill="currentColor"/>
+      <path d="M33.5 10H44v4.5H33.5zM4 30h11v4H4zm31 2h8v4h-8zM36 20h5v4h-5z" fill="currentColor"/>
+      <path d="M7 22h9v2H7zm23 13h7v2h-7z" fill="#3b2019"/>
+    </symbol>
+    <symbol id="logo-double" viewBox="0 0 48 48">
+      <rect x="5" y="11" width="27" height="29" rx="5" transform="rotate(-12 5 11)" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M11 22h6m-5 6 7-1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="18" y="5" width="23" height="29" rx="5" transform="rotate(13 18 5)" fill="currentColor" stroke="#21334d" stroke-width="1.8"/>
+      <path d="M20.5 19.5c3.3-4 8.1-4.4 12.8.1-4 4.3-8.8 4.4-12.8-.1Z" fill="none" stroke="#21334d" stroke-width="1.7"/>
+      <circle cx="27" cy="19.4" r="1.7" fill="#21334d"/>
+    </symbol>
+  </svg>
+
+  <main class="study">
+    <a class="back-link" href="index.html">Back to the game</a>
+    <h1>Logo options</h1>
+    <div class="directions">
+      <section class="direction theme-images">
+        <div class="wordmark-preview"><svg class="symbol-preview" aria-hidden="true"><use href="#logo-split"/></svg><strong>Spot the Bot</strong></div>
+        <div class="direction-detail">
+          <h2>1. The Split</h2><p>A smooth eye and a pixelated eye share one outline.</p>
+          <div class="small-preview" aria-hidden="true"><svg class="symbol-preview"><use href="#logo-split"/></svg><svg class="symbol-preview"><use href="#logo-split"/></svg></div>
+        </div>
+      </section>
+      <section class="direction theme-videos">
+        <div class="wordmark-preview"><svg class="symbol-preview" aria-hidden="true"><use href="#logo-frame"/></svg><strong>Spot the Bot</strong></div>
+        <div class="direction-detail">
+          <h2>2. Caught in Frame</h2><p>A bot caught in the corners of a viewfinder.</p>
+          <div class="small-preview" aria-hidden="true"><svg class="symbol-preview"><use href="#logo-frame"/></svg><svg class="symbol-preview"><use href="#logo-frame"/></svg></div>
+        </div>
+      </section>
+      <section class="direction theme-websites">
+        <div class="wordmark-preview"><svg class="symbol-preview" aria-hidden="true"><use href="#logo-glitch"/></svg><strong>Spot the Bot</strong></div>
+        <div class="direction-detail">
+          <h2>3. The Glitch</h2><p>A chunky S with a few pixels out of place.</p>
+          <div class="small-preview" aria-hidden="true"><svg class="symbol-preview"><use href="#logo-glitch"/></svg><svg class="symbol-preview"><use href="#logo-glitch"/></svg></div>
+        </div>
+      </section>
+      <section class="direction theme-emails">
+        <div class="wordmark-preview"><svg class="symbol-preview" aria-hidden="true"><use href="#logo-double"/></svg><strong>Spot the Bot</strong></div>
+        <div class="direction-detail">
+          <h2>4. Double Take</h2><p>Two overlapping quiz cards, with an eye on the one in front.</p>
+          <div class="small-preview" aria-hidden="true"><svg class="symbol-preview"><use href="#logo-double"/></svg><svg class="symbol-preview"><use href="#logo-double"/></svg></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Spot the Bot</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="media-catalog.js" defer></script>
+  <script src="email-catalog.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5a.7.7 0 0 0-1.1.6v11.8a.7.7 0 0 0 1.1.6l9.7-5.9a.7.7 0 0 0 0-1.2Z" fill="currentColor"/></symbol>
+    <symbol id="trophy" viewBox="0 0 24 24"><path d="M7.5 3.5h9v6.1a4.5 4.5 0 0 1-9 0zM7.5 5.2H4v1.6c0 2 1.4 3.6 3.5 3.6m9-5.2H20v1.6c0 2-1.4 3.6-3.5 3.6M12 14.2v3.6m-4 2.7v-.8c0-1 .8-1.9 1.9-1.9h4.2c1 0 1.9.9 1.9 1.9v.8z"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.4c-.3 0-.6-.1-.8-.3l-7-6.8C.1 9.2 2.7 3.9 7 3.9c2 0 3.7 1.2 5 2.8 1.3-1.6 3-2.8 5-2.8 4.3 0 6.9 5.3 2.8 9.4l-7 6.8c-.2.2-.5.3-.8.3Z"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.4 4.4L19 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="spark" viewBox="0 0 40 40"><path d="M20 1.5c.9 12.4 6.1 17.6 18.5 18.5C26.1 20.9 20.9 26.1 20 38.5 19.1 26.1 13.9 20.9 1.5 20 13.9 19.1 19.1 13.9 20 1.5Z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="frame topbar">
+      <a href="#" class="wordmark" aria-label="Spot the Bot home">
+        <img class="wordmark-icon" src="assets/mark.svg" width="35" height="35" alt="">
+        <span>Spot the Bot</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="home" class="frame">
+    <div class="hero">
+      <svg class="hero-spark spark-left" aria-hidden="true"><use href="#spark"/></svg>
+      <svg class="hero-spark spark-right" aria-hidden="true"><use href="#spark"/></svg>
+      <h1>Spot the <span>Bot<span class="title-period">.</span></span></h1>
+      <div class="hero-rule" aria-hidden="true"><span></span></div>
+    </div>
+    <div id="categories" class="category-grid"></div>
+  </main>
+
+  <main id="game" class="frame" hidden>
+    <div class="round-heading">
+      <div><a class="back-link" href="#">Categories</a><h1 id="round-title" tabindex="-1"></h1></div>
+      <div class="round-stats">
+        <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+        <div class="stat hearts" id="lives" role="img"></div>
+      </div>
+    </div>
+    <section class="game-card" aria-labelledby="round-title">
+      <div class="game-topline"><span id="question-count"></span></div>
+      <div id="example" class="example"></div>
+      <div id="choices" class="choice-grid">
+        <button class="answer answer-ai" type="button" data-answer="true">AI</button>
+        <button class="answer answer-human" type="button" data-answer="false">Not AI</button>
+      </div>
+      <div class="reveal" id="reveal" hidden>
+        <div class="reveal-copy">
+          <div id="verdict" class="verdict" role="status" tabindex="-1"></div>
+          <div id="source" class="source"></div>
+        </div>
+        <button class="primary-button" id="next" type="button">Next</button>
+      </div>
+    </section>
+    <section id="result" class="game-card result" hidden aria-labelledby="result-title">
+      <div class="result-face">
+        <h2 id="result-title" tabindex="-1">Game over</h2>
+        <p class="result-tally"><strong id="result-score"></strong><span id="result-unit">points</span></p>
+        <p class="result-quip" id="result-quip"></p>
+      </div>
+      <div class="result-controls">
+        <form id="score-form" class="score-form">
+          <label for="username">Username <span>(optional)</span></label>
+          <div class="score-fields">
+            <input id="username" name="username" type="text" maxlength="20" autocomplete="nickname" required>
+            <button class="secondary-button" type="submit">Save score</button>
+          </div>
+          <p id="score-status" class="result-status" role="status" hidden></p>
+        </form>
+        <div class="result-actions">
+          <button class="primary-button" id="replay" type="button">Play again</button>
+          <a class="secondary-button" href="#">Categories</a>
+        </div>
+        <div class="share-actions">
+          <a id="save-card" href="#result" download>Download scorecard</a>
+          <a id="share-score" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">Share on X</a>
+        </div>
+        <p id="share-status" class="result-status" role="status" hidden></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

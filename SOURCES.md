@@ -1,0 +1,53 @@
+# Spot the Bot source notes
+
+Each question's credit and source link appear after the guess. The linked assets are bundled in `assets/` for local play. Third-party license texts for the website samples and fonts are included in that directory.
+
+The game and logo previews use [Switzer from Fontshare](https://www.fontshare.com/fonts/switzer) under the ITF Free Font License included in `assets/ITF-FFL-Switzer.txt`. The public repository loads Switzer from Fontshare’s CDN. A local copy at `assets/switzer.woff2` allows offline use.
+
+The leaderboard starter handles are fictional. The mix of nicknames, capitalization, numbers, and underscores takes inspiration from the public [TwitchTracker channel directory](https://twitchtracker.com/channels/ranking).
+
+## Expanded media catalog
+
+`media-catalog.js` records the creator, original source, and license for each added photo, clip, and landing page. Photos and clips come from the public split of the [WasItAIGenerated image and video benchmark](https://huggingface.co/datasets/wasitaigeneratedcom/frontier-image-video-bench-2026-10). The creators provide [image methodology and licensing](https://github.com/wasitaigenerated/ai-image-detection-benchmark) and [video methodology and licensing](https://github.com/wasitaigenerated/ai-video-detection-benchmark). The generated assets carry CC BY 4.0 and name the model. The real assets retain the individual licenses and author credits recorded in the published metadata. Images were resized and converted to WebP. Videos were resized and re-encoded as MP4, with up to eight seconds of each original clip used in the game.
+
+## Original images
+
+| Asset | Credit and license |
+| --- | --- |
+| `photo-01.webp` | [Drops of Water on Glass by H&CO](https://www.pexels.com/photo/drops-of-water-on-glass-1720005/) under the [Pexels License](https://www.pexels.com/license/) |
+| `photo-02.webp` | [Image made on midjourney.ai by Amebrahtu1997 using Midjourney](https://commons.wikimedia.org/wiki/File:Image_made_on_midjourney.ai.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized and converted to WebP under the same license. |
+| `photo-03.webp` | [Food on the Table by Alexy Almond](https://www.pexels.com/photo/food-on-the-table-3757988/) under the [Pexels License](https://www.pexels.com/license/) |
+| `photo-04.webp` | OpenAI ImageGen for Spot the Bot. Prompt below. |
+| `photo-05.webp` | [Public domain cat photo on the streets by Epicphotolibrary](https://commons.wikimedia.org/wiki/File:Public_domain_cat_photo_on_the_streets.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `photo-06.webp` | OpenAI ImageGen for Spot the Bot. Prompt below. |
+
+## Original videos
+
+| Asset | Credit and license |
+| --- | --- |
+| `clip-01.mp4` | [Svartifoss long-exposure timelapse by Giles Laurent](https://commons.wikimedia.org/wiki/File:202_Svartifoss_long_exposure_timelapse_Video_by_Giles_Laurent.webm), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized and re-encoded as MP4 under the same license. |
+| `clip-02.mp4` | [Chernobyl decaying room, generated with Google Veo 3](https://commons.wikimedia.org/wiki/File:Veo-3_animation_example_-_Chernobyl_decaying_room.webm), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `clip-03.mp4` | [Crowds of people cross a street junction](https://mixkit.co/free-stock-video/crowds-of-people-cross-a-street-junction-4401/), [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree). Excerpt. |
+| `clip-04.mp4` | [Tokyo Walk, generated with OpenAI Sora](https://commons.wikimedia.org/wiki/File:OpenAI_Sora_in_Action-_Tokyo_Walk.webm). Excerpt from the [OpenAI demo](https://openai.com/index/sora/). Public domain in the US as listed by Wikimedia Commons. |
+| `clip-05.mp4` | [NASA DSCOVR EPIC images of the Moon crossing Earth's face](https://science.nasa.gov/resource/from-a-million-miles-away-nasa-camera-shows-moon-crossing-face-of-earth/). The source animation uses satellite photographs. Converted to MP4. |
+| `clip-06.mp4` | [Gold Rush, generated with OpenAI Sora](https://commons.wikimedia.org/wiki/File:OpenAI_Sora_in_Action-_Gold_Rush.webm). Excerpt from the [OpenAI demo](https://openai.com/index/sora/). Public domain in the US as listed by Wikimedia Commons. |
+
+## Websites and email
+
+Human landing-page screenshots come from pre-2022 releases of [HTML5 UP by AJ](https://html5up.net/license), [Start Bootstrap](https://startbootstrap.com/), and [TemplateMo](https://templatemo.com/about). The generated landing pages come from [Instalanding by Ray Velez](https://github.com/RayVelez27/instalanding.ai), [Landfolio by ctlsim](https://github.com/ctlsim/landfolio), and [aicom-landing by alexar76](https://github.com/alexar76/aicom-landing/tree/main/docs/examples). The quiz shows rendered screenshots. Optional demo widgets and loading overlays were closed where they obscured the page.
+
+The genuine email excerpts come from archived federal bulletins published by NOAA, USDA, the Library of Congress, NIST, and NASA. Each excerpt has its own archive link in `email-catalog.js` or `questions.js`. The game uses short excerpts, topical subjects, and standardized sender labels. The remaining emails were generated with ChatGPT for this game.
+
+## Built-in ImageGen prompts
+
+### `assets/photo-04.webp`
+
+```text
+Use case: photorealistic-natural. Asset: one unframed 4:3 landscape image for a private media literacy quiz. An ordinary overhead-ish phone photo of lunch at home, a cheap off-white square plate with rounded corners on a dark oak kitchen table. A half-eaten square of spinach-and-cheese lasagna, rough sliced edge visible, two detached pasta crumbs, and a little leftover salad at the edge. Boxy afternoon daylight from left kitchen window, some natural tint from old amber pendant. Unplanned high three-quarter composition with the upper rim near the top, a used silver fork partly entering frame on the right resting by the plate, one corner of pale blue paper napkin. Visible lens perspective, shallow tilt, soft edge due to slight movement, ordinary phone HDR bright window reflection in one spot, natural shadows, low-level grain and slight imperfect white balance. Keep utensils singular, plausibly shaped, and shadows coherent. An unretouched casual photo, with ordinary proportions and rough textures. No people, no text, no markings, no watermarks, no stylized staging.
+```
+
+### `assets/photo-06.webp`
+
+```text
+Use case: photorealistic-natural. Asset type: one unframed photo for a personal visual-media literacy quiz. Generate a single 4:5 portrait-ish handheld snapshot of an ordinary adult gray and white domestic shorthair cat halfway through stepping from a worn concrete sidewalk onto a single low pink-gray granite stoop outside a small anonymous neighborhood storefront. Cat facing left in partial profile with right forepaw lifting, tail lightly blurred, plausible proportions and limbs. Handheld phone held around hip height at 29 mm equivalent, f/2.2, ISO 400 around 1/90s. The photographer caught it by chance, a tiny clockwise camera tilt, negative space over the old brick at the top, cat toward lower-left away from the exact center, a strip of a blurred doormat enters along the right edge. Early overcast daylight between buildings, cool cast, bounce reflected warm brick, small local shadow under the cat. The litter-free lower sidewalk has a hairline crack and one damp section. Mild lens softness and real-looking sensor grain in dark areas, modest sharpening, very slight movement in the closer paw and tail, readable whiskers and eyes at naturally limited resolution. No cinematic depth-blur, no text, no logos, no watermarks, no humans. Ordinary, imperfect observational phone photography.
+```
