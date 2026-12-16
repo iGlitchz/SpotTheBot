@@ -48,7 +48,7 @@ h1, h2, p { margin: 0; }
 .frame { width: min(1160px, calc(100% - 80px)); margin-inline: auto; }
 
 .site-header { background: #f8f7f2ef; border-bottom: 1px solid var(--edge); }
-.topbar { height: 71px; display: flex; align-items: center; }
+.topbar { height: 71px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -59,6 +59,16 @@ h1, h2, p { margin: 0; }
   letter-spacing: -.04em;
 }
 .wordmark-icon { display: block; flex: none; }
+.coffee-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--purple);
+  font-size: .875rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.coffee-link:hover { color: var(--ink); }
 
 .hero {
   position: relative;
