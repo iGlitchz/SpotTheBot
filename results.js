@@ -150,7 +150,7 @@ function pointsLabel(score) {
 
 function scoreShareUrl({ category, score, quip }) {
   const link = new URL('https://x.com/intent/tweet');
-  link.searchParams.set('text', `I scored ${score} ${pointsLabel(score)} in ${category.name} on Spot Bot.\n\n“${quip}”`);
+  link.searchParams.set('text', `I scored ${score} ${pointsLabel(score)} in ${category.name} on ${document.title}.\n\n“${quip}”`);
   if (window.location.protocol === 'https:') {
     link.searchParams.set('url', new URL(window.location.pathname, window.location.origin).href);
   }
@@ -180,7 +180,7 @@ function createScorecard({ category, score, quip }, accent) {
 
   context.fillStyle = ink;
   context.font = '700 35px Switzer, sans-serif';
-  context.fillText('Spot Bot', 100, 128);
+  context.fillText(document.title, 100, 128);
   context.textAlign = 'right';
   context.font = '600 27px Switzer, sans-serif';
   context.fillText(category.name, 964, 128);
