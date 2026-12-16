@@ -6,7 +6,7 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { runInNewContext } = require('node:vm');
 const path = require('node:path');
 const { get, put, BlobPreconditionFailedError } = require('@vercel/blob');
-const { categories, makeRoundDeck, rankedScores } = require('../quiz.js');
+const { categories, makeRoundDeck, validVideoRotation, roundDeckAt, rankedScores } = require('../quiz.js');
 
 const catalogSource = ['questions.js', 'media-catalog.js', 'email-catalog.js']
   .map(file => readFileSync(path.join(__dirname, '..', file), 'utf8')).join('\n');
@@ -26,11 +26,12 @@ function sign(payload, secret) {
   return createHmac('sha256', secret).update(payload).digest();
 }
 
-function issueRound(category, secret) {
-  const seed = randomInt(0x100000000);
-  const claims = { category, seed, id: randomUUID(), expires: Date.now() + roundLifetime, version: catalogVersion };
+function issueRound(category, secret, rotation) {
+  const { seed, position } = category === 'videos' && validVideoRotation(rotation)
+    ? rotation : { seed: randomInt(0x100000000), position: 0 };
+  const claims = { category, seed, position, id: randomUUID(), expires: Date.now() + roundLifetime, version: catalogVersion };
   const payload = Buffer.from(JSON.stringify(claims)).toString('base64url');
-  return { seed, token: `${payload}.${sign(payload, secret).toString('base64url')}` };
+  return { seed, position, token: `${payload}.${sign(payload, secret).toString('base64url')}` };
 }
 
 function readRound(token, secret) {
@@ -48,14 +49,12 @@ function readRound(token, secret) {
   return claims;
 }
 
-function scoreRound({ category, seed }, answers) {
+function scoreRound({ category, seed, position = 0 }, answers) {
   if (typeof answers !== 'string' || !/^[01-]{3,32000}$/.test(answers)) {
     throw new RequestError(400, 'A completed round is required to save a shared score.');
   }
   const items = catalog[category];
-  let pass = 0;
-  let deck = makeRoundDeck(items, seed, pass);
-  let index = 0;
+  let { pass, index, deck } = roundDeckAt(items, seed, position);
   let lives = 3;
   let score = 0;
   for (let turn = 0; turn < answers.length && lives > 0; turn += 1) {
@@ -182,7 +181,7 @@ function createHandler(store, secret) {
 
       const body = await requestBody(request);
       if (body?.action === 'start' && categories.some(category => category.id === body.category)) {
-        send(200, issueRound(body.category, secret));
+        send(200, issueRound(body.category, secret, body.rotation));
         return;
       }
       if (body?.action !== 'save') throw new RequestError(400, 'Choose a category or submit a completed round.');

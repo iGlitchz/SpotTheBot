@@ -6,6 +6,7 @@ const licenseLinks = {
   'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/',
   'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
   'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
+  'CC BY-SA 3.0 AU': 'https://creativecommons.org/licenses/by-sa/3.0/au/',
   'CC BY-SA 2.0': 'https://creativecommons.org/licenses/by-sa/2.0/',
   'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
   'Pexels License': 'https://www.pexels.com/license/',
@@ -31,10 +32,12 @@ const shareStatus = document.querySelector('#share-status');
 const leaderboardStatus = document.querySelector('#leaderboard-status');
 const leaderboardEndpoint = /^https?:$/.test(window.location.protocol) ? 'api/leaderboard' : '';
 const playerScores = readPlayerScores();
+const videoRotationKey = 'spot-bot-video-rotation-v1';
 let sharedBoard;
 let boardRequest;
 let round;
 let lastQuip;
+let videoRotation;
 
 function icon(name, className = '') {
   return `<svg aria-hidden="true" class="${className}"><use href="#${name}"/></svg>`;
@@ -110,8 +113,34 @@ function refreshSharedBoard() {
   }).finally(() => { boardRequest = undefined; });
 }
 
+function readVideoRotation() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(videoRotationKey));
+    if (saved?.size === questions.videos.length && validVideoRotation(saved)) {
+      if (videoRotation?.seed === saved.seed && videoRotation.position > saved.position) return videoRotation;
+      return saved;
+    }
+  } catch {
+    // Keep rotating within the open page when browser storage is unavailable.
+  }
+  return videoRotation;
+}
+
+function rememberVideo() {
+  const position = round.startPosition + round.number;
+  const saved = readVideoRotation();
+  if (saved?.seed === round.seed && saved.position >= position) return;
+  videoRotation = { seed: round.seed, position, size: questions.videos.length };
+  try {
+    localStorage.setItem(videoRotationKey, JSON.stringify(videoRotation));
+  } catch {
+    // The in-memory position still carries over to the next round.
+  }
+}
+
 async function start(category) {
-  const activeRound = { category, index: 0, pass: 0, number: 1, lives: 3, score: 0, answers: [], answered: false };
+  const rotation = category.id === 'videos' ? readVideoRotation() : undefined;
+  const activeRound = { category, seed: rotation?.seed, startPosition: rotation?.position ?? 0, number: 1, lives: 3, score: 0, answers: [], answered: false };
   round = activeRound;
   home.hidden = true;
   game.hidden = false;
@@ -131,16 +160,17 @@ async function start(category) {
     document.querySelector('#question-count').textContent = 'Question 1';
     example.textContent = 'Loading question…';
     try {
-      const ticket = await leaderboardRequest({ action: 'start', category: category.id });
+      const ticket = await leaderboardRequest({ action: 'start', category: category.id, rotation });
       activeRound.seed = ticket.seed;
       activeRound.token = ticket.token;
+      activeRound.startPosition = ticket.position ?? 0;
     } catch {
       // Play remains available when the shared service cannot start a round.
     }
   }
   if (round !== activeRound) return;
   activeRound.seed ??= crypto.getRandomValues(new Uint32Array(1))[0];
-  activeRound.deck = makeRoundDeck(questions[category.id], activeRound.seed, activeRound.pass);
+  Object.assign(activeRound, roundDeckAt(questions[category.id], activeRound.seed, activeRound.startPosition));
   renderQuestion();
 }
 
@@ -153,6 +183,7 @@ function renderStats() {
 
 function renderQuestion() {
   round.answered = false;
+  if (round.category.id === 'videos') rememberVideo();
   renderStats();
   document.querySelector('#question-count').textContent = `Question ${round.number}`;
   reveal.hidden = true;

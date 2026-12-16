@@ -10,6 +10,8 @@ The leaderboard starter handles are fictional. The mix of nicknames, capitalizat
 
 `media-catalog.js` records the creator, original source, and license for each added photo, clip, and landing page. Photos and clips come from the public split of the [WasItAIGenerated image and video benchmark](https://huggingface.co/datasets/wasitaigeneratedcom/frontier-image-video-bench-2026-10). The creators provide [image methodology and licensing](https://github.com/wasitaigenerated/ai-image-detection-benchmark) and [video methodology and licensing](https://github.com/wasitaigenerated/ai-video-detection-benchmark). The generated assets carry CC BY 4.0 and name the model. The real assets retain the individual licenses and author credits recorded in the published metadata. Images were resized and converted to WebP. Videos were resized and re-encoded as MP4, with up to eight seconds of each original clip used in the game.
 
+The video catalog uses the benchmark’s original clips. Its messenger versions are alternate encodes of those clips.
+
 ## Original images
 
 | Asset | Credit and license |

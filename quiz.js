@@ -33,6 +33,19 @@ function makeRoundDeck(items, seed, pass, previous) {
   return deck;
 }
 
+function validVideoRotation(rotation) {
+  const { seed, position } = rotation ?? {};
+  return Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff
+    && Number.isInteger(position) && position >= 0 && position <= 0xffffffff;
+}
+
+function roundDeckAt(items, seed, position) {
+  const pass = Math.floor(position / items.length);
+  // A boundary swap only changes the first two cards, so the last card stays the same in the video catalog.
+  const previous = pass > 0 ? makeRoundDeck(items, seed, pass - 1).at(-1) : undefined;
+  return { pass, index: position % items.length, deck: makeRoundDeck(items, seed, pass, previous) };
+}
+
 function rankedScores(category, playerScores) {
   const starters = category.starters.map(([name, score]) => ({ name, score }));
   const players = (playerScores[category.id] ?? []).map(entry => ({ ...entry, player: true }));
@@ -40,5 +53,5 @@ function rankedScores(category, playerScores) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { categories, makeRoundDeck, rankedScores };
+  module.exports = { categories, makeRoundDeck, validVideoRotation, roundDeckAt, rankedScores };
 }
