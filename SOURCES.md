@@ -1,4 +1,4 @@
-# Spot the Bot source notes
+# Spot Bot source notes
 
 Each question's credit and source link appear after the guess. The linked assets are bundled in `assets/` for local play. Third-party license texts for the website samples and fonts are included in that directory.
 
@@ -17,9 +17,9 @@ The leaderboard starter handles are fictional. The mix of nicknames, capitalizat
 | `photo-01.webp` | [Drops of Water on Glass by H&CO](https://www.pexels.com/photo/drops-of-water-on-glass-1720005/) under the [Pexels License](https://www.pexels.com/license/) |
 | `photo-02.webp` | [Image made on midjourney.ai by Amebrahtu1997 using Midjourney](https://commons.wikimedia.org/wiki/File:Image_made_on_midjourney.ai.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized and converted to WebP under the same license. |
 | `photo-03.webp` | [Food on the Table by Alexy Almond](https://www.pexels.com/photo/food-on-the-table-3757988/) under the [Pexels License](https://www.pexels.com/license/) |
-| `photo-04.webp` | OpenAI ImageGen for Spot the Bot. Prompt below. |
+| `photo-04.webp` | OpenAI ImageGen for Spot Bot. Prompt below. |
 | `photo-05.webp` | [Public domain cat photo on the streets by Epicphotolibrary](https://commons.wikimedia.org/wiki/File:Public_domain_cat_photo_on_the_streets.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `photo-06.webp` | OpenAI ImageGen for Spot the Bot. Prompt below. |
+| `photo-06.webp` | OpenAI ImageGen for Spot Bot. Prompt below. |
 
 ## Original videos
 

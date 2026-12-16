@@ -70,7 +70,6 @@ h1, h2, p { margin: 0; }
 }
 .hero h1 { font: 750 clamp(3.8rem, 8.4vw, 7.5rem)/.99 var(--display); letter-spacing: -.048em; padding-inline: .03em .08em; }
 .hero h1 > span { color: var(--purple); }
-.title-period { color: var(--purple); }
 .hero-spark { position: absolute; fill: none; stroke: var(--ink); stroke-width: 1.55; }
 .spark-left { width: 28px; height: 28px; left: -39px; top: 114px; transform: rotate(-12deg); }
 .spark-right { width: 37px; height: 37px; right: -35px; top: 43px; color: var(--purple); stroke: currentColor; transform: rotate(12deg); }

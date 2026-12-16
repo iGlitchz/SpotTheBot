@@ -199,7 +199,7 @@ function renderExample(question) {
 
 function renderCredit(question) {
   const { singular } = round.category;
-  source.textContent = question.url ? `${singular} from ` : `${singular} generated with ${question.tool || 'ChatGPT'} for Spot the Bot`;
+  source.textContent = question.url ? `${singular} from ` : `${singular} generated with ${question.tool || 'ChatGPT'} for Spot Bot`;
   if (!question.url) return;
   const link = document.createElement('a');
   link.textContent = question.credit;
@@ -344,7 +344,7 @@ document.querySelector('#save-card').addEventListener('click', event => {
   const link = event.currentTarget;
   try {
     const accent = getComputedStyle(result).getPropertyValue('--tile').trim();
-    link.download = `spot-the-bot-${round.category.id}-${round.score}.png`;
+    link.download = `spot-bot-${round.category.id}-${round.score}.png`;
     link.href = createScorecard(round, accent);
     shareStatus.hidden = true;
   } catch {
