@@ -1,1 +1,4 @@
 /assets/switzer.woff2
+/node_modules/
+/.vercel/
+.env*

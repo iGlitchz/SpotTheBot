@@ -7,7 +7,6 @@ const previousSeeds = {
   websites: [5, 4, 3, 3, 2],
   emails: [4, 3, 2, 2, 1],
 };
-const publicGameUrl = '';
 
 const quips = [
   { minimum: 32, lines: [
@@ -129,12 +128,6 @@ function readPlayerScores() {
   }
 }
 
-function rankedScores(category, playerScores) {
-  const starters = category.starters.map(([name, score]) => ({ name, score }));
-  const players = (playerScores[category.id] ?? []).map(entry => ({ ...entry, player: true }));
-  return [...players, ...starters].sort((first, second) => second.score - first.score).slice(0, starters.length);
-}
-
 function recordScore(playerScores, { category, score }, name) {
   const id = category.id;
   const entries = playerScores[id] ??= [];
@@ -158,7 +151,9 @@ function pointsLabel(score) {
 function scoreShareUrl({ category, score, quip }) {
   const link = new URL('https://x.com/intent/tweet');
   link.searchParams.set('text', `I scored ${score} ${pointsLabel(score)} in ${category.name} on Spot Bot.\n\n“${quip}”`);
-  if (publicGameUrl) link.searchParams.set('url', publicGameUrl);
+  if (window.location.protocol === 'https:') {
+    link.searchParams.set('url', new URL(window.location.pathname, window.location.origin).href);
+  }
   return link.href;
 }
 

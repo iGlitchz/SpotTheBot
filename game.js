@@ -1,24 +1,5 @@
 'use strict';
 
-const categories = [
-  {
-    id: 'images', name: 'Images', singular: 'Image',
-    starters: [['MaraPast12', 24], ['tomo_404', 20], ['julesOnMute', 17], ['NinaAfter9', 13], ['luca2am', 12]],
-  },
-  {
-    id: 'videos', name: 'Videos', singular: 'Video',
-    starters: [['owen_outside', 41], ['MiloNoSignal', 34], ['giawest7', 34], ['beckett27', 27], ['rayInStereo', 24]],
-  },
-  {
-    id: 'websites', name: 'Websites', singular: 'Website',
-    starters: [['tomo_404', 32], ['julesOnMute', 27], ['NinaAfter9', 25], ['MaraPast12', 25], ['luca2am', 18]],
-  },
-  {
-    id: 'emails', name: 'Emails', singular: 'Email',
-    starters: [['DrewLeftEarly', 21], ['robin_irl', 19], ['luisAnyway', 14], ['SamStillHere', 12], ['casey_crane', 11]],
-  },
-];
-
 const licenseLinks = {
   'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
   'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/',
@@ -44,9 +25,14 @@ const source = document.querySelector('#source');
 const heading = document.querySelector('.round-heading');
 const scoreForm = document.querySelector('#score-form');
 const username = document.querySelector('#username');
+const saveScoreButton = scoreForm.querySelector('button');
 const scoreStatus = document.querySelector('#score-status');
 const shareStatus = document.querySelector('#share-status');
+const leaderboardStatus = document.querySelector('#leaderboard-status');
+const leaderboardEndpoint = /^https?:$/.test(window.location.protocol) ? 'api/leaderboard' : '';
 const playerScores = readPlayerScores();
+let sharedBoard;
+let boardRequest;
 let round;
 let lastQuip;
 
@@ -67,10 +53,15 @@ function renderHome() {
           <ol></ol>
         </section>
       </section>`).join('');
+  renderLeaderboards();
+}
 
-  const boards = container.querySelectorAll('.leaderboard ol');
+function renderLeaderboards() {
+  const boards = home.querySelectorAll('.leaderboard ol');
+  const scores = sharedBoard?.scores ?? playerScores;
   categories.forEach((category, boardIndex) => {
-    rankedScores(category, playerScores).forEach(({ name, score, player }, rankIndex) => {
+    boards[boardIndex].replaceChildren();
+    rankedScores(category, scores).forEach(({ name, score, player }, rankIndex) => {
       const rank = rankIndex + 1;
       const row = document.createElement('li');
       row.classList.toggle('player-entry', Boolean(player));
@@ -87,27 +78,70 @@ function renderHome() {
   });
 }
 
-function shuffle(items) {
-  const shuffled = [...items];
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+async function leaderboardRequest(payload) {
+  const options = { signal: AbortSignal.timeout(8000), cache: 'no-store' };
+  if (payload) {
+    options.method = 'POST';
+    options.headers = { 'Content-Type': 'application/json' };
+    options.body = JSON.stringify(payload);
   }
-  return shuffled;
+  const response = await fetch(leaderboardEndpoint, options);
+  if (!response.headers.get('Content-Type')?.includes('application/json')) {
+    throw new Error('Shared leaderboard unavailable.');
+  }
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error);
+  return data;
 }
 
-function start(category) {
-  round = { category, deck: shuffle(questions[category.id]), index: 0, number: 1, lives: 3, score: 0, answered: false };
+function updateSharedBoard(board) {
+  if (!sharedBoard || board.revision >= sharedBoard.revision) {
+    sharedBoard = board;
+    if (!home.hidden) renderLeaderboards();
+  }
+  leaderboardStatus.hidden = true;
+}
+
+function refreshSharedBoard() {
+  if (!leaderboardEndpoint || boardRequest) return;
+  boardRequest = leaderboardRequest().then(updateSharedBoard).catch(() => {
+    leaderboardStatus.textContent = sharedBoard ? 'Couldn’t refresh shared scores.' : 'Shared leaderboard unavailable. Showing scores from this browser.';
+    leaderboardStatus.hidden = false;
+  }).finally(() => { boardRequest = undefined; });
+}
+
+async function start(category) {
+  const activeRound = { category, index: 0, pass: 0, number: 1, lives: 3, score: 0, answers: [], answered: false };
+  round = activeRound;
   home.hidden = true;
   game.hidden = false;
   heading.hidden = false;
   gameCard.hidden = false;
   result.hidden = true;
+  clearExample();
   const title = document.querySelector('#round-title');
   title.textContent = category.name;
-  renderQuestion();
   title.focus({ preventScroll: true });
   window.scrollTo(0, 0);
+
+  if (leaderboardEndpoint) {
+    reveal.hidden = true;
+    choices.forEach(button => { button.disabled = true; });
+    renderStats();
+    document.querySelector('#question-count').textContent = 'Question 1';
+    example.textContent = 'Loading question…';
+    try {
+      const ticket = await leaderboardRequest({ action: 'start', category: category.id });
+      activeRound.seed = ticket.seed;
+      activeRound.token = ticket.token;
+    } catch {
+      // Play remains available when the shared service cannot start a round.
+    }
+  }
+  if (round !== activeRound) return;
+  activeRound.seed ??= crypto.getRandomValues(new Uint32Array(1))[0];
+  activeRound.deck = makeRoundDeck(questions[category.id], activeRound.seed, activeRound.pass);
+  renderQuestion();
 }
 
 function renderStats() {
@@ -161,7 +195,7 @@ function renderExample(question) {
   const isVideo = round.category.id === 'videos';
   const media = document.createElement(isVideo ? 'video' : 'img');
   media.addEventListener('error', () => {
-    if (!example.contains(media)) return;
+    if (!example.contains(media) || round.answered) return;
     const message = document.createElement('p');
     message.className = 'media-error';
     message.textContent = `${round.category.singular} unavailable`;
@@ -170,6 +204,7 @@ function renderExample(question) {
     verdict.textContent = '';
     source.textContent = '';
     next.textContent = 'Skip';
+    round.answers.push('-');
     round.answered = true;
     reveal.hidden = false;
     next.focus();
@@ -221,8 +256,9 @@ function renderCredit(question) {
 }
 
 function answer(guess) {
-  if (!round || round.answered) return;
+  if (!round?.deck || round.answered) return;
   round.answered = true;
+  round.answers.push(guess ? '1' : '0');
   const question = round.deck[round.index];
   const correct = question.ai === guess;
   if (correct) round.score += 1;
@@ -263,7 +299,7 @@ function finish() {
   document.querySelector('#share-score').href = scoreShareUrl(round);
   scoreForm.reset();
   username.setCustomValidity('');
-  scoreForm.querySelector('button').disabled = false;
+  saveScoreButton.disabled = false;
   username.readOnly = false;
   scoreStatus.hidden = true;
   shareStatus.hidden = true;
@@ -285,6 +321,7 @@ function showRoute() {
   game.hidden = true;
   home.hidden = false;
   renderHome();
+  refreshSharedBoard();
   if (lastCategory) home.querySelector(`[data-category="${lastCategory}"]`).focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
@@ -308,10 +345,8 @@ next.addEventListener('click', () => {
   round.number += 1;
   if (round.index === round.deck.length) {
     const last = round.deck.at(-1);
-    round.deck = shuffle(questions[round.category.id]);
-    if (round.deck.length > 1 && round.deck[0] === last) {
-      [round.deck[0], round.deck[1]] = [round.deck[1], round.deck[0]];
-    }
+    round.pass += 1;
+    round.deck = makeRoundDeck(questions[round.category.id], round.seed, round.pass, last);
     round.index = 0;
   }
   renderQuestion();
@@ -320,7 +355,7 @@ next.addEventListener('click', () => {
 });
 
 username.addEventListener('input', () => username.setCustomValidity(''));
-scoreForm.addEventListener('submit', event => {
+scoreForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (!round?.quip || username.readOnly) return;
   const name = username.value.trim();
@@ -329,15 +364,36 @@ scoreForm.addEventListener('submit', event => {
     username.reportValidity();
     return;
   }
-  const { entry, improved, saved } = recordScore(playerScores, round, name);
-  const place = rankedScores(round.category, playerScores)
+  const completedRound = round;
+  const { entry, improved, saved } = recordScore(playerScores, completedRound, name);
+  const place = rankedScores(completedRound.category, playerScores)
     .findIndex(row => row.player && row.name === entry.name) + 1;
-  const status = [improved ? 'Score saved' : `Personal best ${entry.score}`, place ? `rank ${place}` : `outside the top ${round.category.starters.length}`];
-  if (!saved) status.push('this session');
-  scoreStatus.textContent = status.join(' · ');
   scoreStatus.hidden = false;
   username.readOnly = true;
-  scoreForm.querySelector('button').disabled = true;
+  saveScoreButton.disabled = true;
+  if (!leaderboardEndpoint) {
+    const status = [improved ? 'Score saved' : `Personal best ${entry.score}`, place ? `rank ${place}` : 'outside the top five'];
+    if (!saved) status.push('this session');
+    scoreStatus.textContent = status.join(' · ');
+    return;
+  }
+  if (!completedRound.token) {
+    scoreStatus.textContent = saved ? 'Saved in this browser. Start an online round to share a score.' : 'Start an online round to share a score.';
+    return;
+  }
+  scoreStatus.textContent = 'Saving to the shared leaderboard…';
+  try {
+    const published = await leaderboardRequest({ action: 'save', token: completedRound.token, answers: completedRound.answers.join(''), name });
+    updateSharedBoard(published);
+    if (round !== completedRound) return;
+    if (published.best !== undefined) scoreStatus.textContent = `Shared best ${published.best} · rank ${published.place}`;
+    else scoreStatus.textContent = published.place ? `Shared leaderboard · rank ${published.place}` : 'Outside the shared top five';
+  } catch (error) {
+    if (round !== completedRound) return;
+    scoreStatus.textContent = saved ? `Saved in this browser. ${error.message}` : error.message;
+    username.readOnly = false;
+    saveScoreButton.disabled = false;
+  }
 });
 
 document.querySelector('#save-card').addEventListener('click', event => {
@@ -356,4 +412,5 @@ document.querySelector('#save-card').addEventListener('click', event => {
 
 document.querySelector('#replay').addEventListener('click', () => start(round.category));
 window.addEventListener('hashchange', showRoute);
+window.addEventListener('focus', () => { if (!home.hidden) refreshSharedBoard(); });
 showRoute();
