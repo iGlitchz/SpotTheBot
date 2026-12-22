@@ -145,6 +145,7 @@ function rememberQuestion() {
 }
 
 async function start(category) {
+  engagement?.endRound();
   const rotation = readRotation(category);
   const activeRound = { category, seed: rotation?.seed, startPosition: rotation?.position ?? 0, number: 1, lives: 3, score: 0, answers: [], answered: false };
   round = activeRound;
@@ -177,6 +178,7 @@ async function start(category) {
   if (round !== activeRound) return;
   activeRound.seed ??= crypto.getRandomValues(new Uint32Array(1))[0];
   Object.assign(activeRound, roundDeckAt(questions[category.id], activeRound.seed, activeRound.startPosition));
+  engagement?.startRound(category.id);
   renderQuestion();
 }
 
@@ -300,6 +302,7 @@ function answer(guess) {
   const correct = question.ai === guess;
   if (correct) round.score += 1;
   else round.lives -= 1;
+  if (round.lives === 0) engagement?.endRound(true);
   renderStats();
 
   for (const button of choices) {
@@ -353,6 +356,7 @@ function showRoute() {
     return;
   }
   const lastCategory = round?.category.id;
+  engagement?.endRound();
   round = undefined;
   clearExample();
   game.hidden = true;
