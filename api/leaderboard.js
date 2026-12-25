@@ -10,8 +10,10 @@ const { categories, makeRoundDeck, validRotation, roundDeckAt, rankedScores } = 
 
 const catalogSource = ['questions.js', 'media-catalog.js', 'email-catalog.js']
   .map(file => readFileSync(path.join(__dirname, '..', file), 'utf8')).join('\n');
-const catalog = runInNewContext(`${catalogSource}\nquestions;`);
+const songSource = readFileSync(path.join(__dirname, '..', 'song-catalog.js'), 'utf8');
+const catalog = runInNewContext(`${catalogSource}\n${songSource}\nquestions;`);
 const catalogVersion = createHash('sha256').update(catalogSource).digest('hex').slice(0, 16);
+const songVersion = createHash('sha256').update(songSource).digest('hex').slice(0, 16);
 const roundLifetime = 24 * 60 * 60 * 1000;
 const boardFile = process.env.VERCEL_ENV === 'preview' ? 'preview/leaderboards.json' : 'leaderboards.json';
 
@@ -29,7 +31,7 @@ function sign(payload, secret) {
 function issueRound(category, secret, rotation) {
   const { seed, position } = validRotation(rotation)
     ? rotation : { seed: randomInt(0x100000000), position: 0 };
-  const claims = { category, seed, position, id: randomUUID(), expires: Date.now() + roundLifetime, version: catalogVersion };
+  const claims = { category, seed, position, id: randomUUID(), expires: Date.now() + roundLifetime, version: category === 'songs' ? songVersion : catalogVersion };
   const payload = Buffer.from(JSON.stringify(claims)).toString('base64url');
   return { seed, position, token: `${payload}.${sign(payload, secret).toString('base64url')}` };
 }
@@ -43,7 +45,7 @@ function readRound(token, secret) {
     throw new RequestError(400, 'Start a new round to save a shared score.');
   }
   const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
-  if (claims.version !== catalogVersion || claims.expires <= Date.now()) {
+  if (claims.version !== (claims.category === 'songs' ? songVersion : catalogVersion) || claims.expires <= Date.now()) {
     throw new RequestError(409, 'This round expired. Start a new round to save a shared score.');
   }
   return claims;

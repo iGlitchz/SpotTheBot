@@ -17,6 +17,10 @@ const categories = [
     id: 'emails', name: 'Emails', singular: 'Email',
     starters: [['DrewLeftEarly', 21], ['robin_irl', 20], ['luisAnyway', 20], ['SamStillHere', 19], ['casey_crane', 17]],
   },
+  {
+    id: 'songs', name: 'Songs', singular: 'Song', beta: true,
+    starters: [['marlowe.fm', 14], ['rayInStereo', 13], ['bea_atnoon', 12], ['sidetwojo', 12], ['noahontape', 10]],
+  },
 ];
 
 function makeRoundDeck(items, seed, pass, previous) {

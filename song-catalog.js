@@ -1,0 +1,28 @@
+'use strict';
+
+questions.songs = [
+  {"ai": false, "file": "songs/song-01.mp3", "credit": "Laughing rag · Sam Moore and Horace Davis (1921)", "url": "https://www.loc.gov/item/jukebox-42053/", "license": "Public domain in the US"},
+  {"ai": false, "file": "songs/song-02.mp3", "credit": "Don't leave me, daddy · Harold Veo’s Orchestra (1917)", "url": "https://www.loc.gov/item/jukebox-25136/", "license": "Public domain in the US"},
+  {"ai": true, "file": "songs/song-03.mp3", "title": "After the Orchard", "tool": "Sound"},
+  {"ai": true, "file": "songs/song-04.mp3", "title": "Four O'Clock Ferry", "tool": "Sound"},
+  {"ai": false, "file": "songs/song-05.mp3", "credit": "Rose · All Star Trio Orchestra (1921)", "url": "https://www.loc.gov/item/jukebox-39353/", "license": "Public domain in the US"},
+  {"ai": true, "file": "songs/song-06.mp3", "title": "Orange Glass Stomp", "tool": "Sound"},
+  {"ai": true, "file": "songs/song-07.mp3", "title": "Green Window Waltz", "tool": "Sound"},
+  {"ai": false, "file": "songs/song-08.mp3", "credit": "Money blues · Joseph C. Smith’s Orchestra (1916)", "url": "https://www.loc.gov/item/jukebox-19693/", "license": "Public domain in the US"},
+  {"ai": true, "file": "songs/song-09.mp3", "title": "Second Street Jig", "tool": "Sound"},
+  {"ai": true, "file": "songs/song-10.mp3", "title": "Pine Bench Polka", "tool": "Sound"},
+  {"ai": true, "file": "songs/song-11.mp3", "title": "Back Stair Blues", "tool": "Sound"},
+  {"ai": false, "file": "songs/song-12.mp3", "credit": "A rag-time episode · Fred Van Eps (1911)", "url": "https://www.loc.gov/item/jukebox-129854/", "license": "Public domain in the US"},
+  {"ai": true, "file": "songs/song-13.mp3", "title": "Landing Light Rag", "tool": "Sound"},
+  {"ai": false, "file": "songs/song-14.mp3", "credit": "West lawn polka · F. J. Bacon and Fred Bachman (1912)", "url": "https://www.loc.gov/item/jukebox-259688/", "license": "Public domain in the US"},
+  {"ai": false, "file": "songs/song-15.mp3", "credit": "Desecration rag (A classic nightmare) · Felix Arndt (1914)", "url": "https://www.loc.gov/item/jukebox-134701/", "license": "Public domain in the US"},
+  {"ai": true, "file": "songs/song-16.mp3", "title": "Market Bell Schottische", "tool": "Sound"},
+  {"ai": true, "file": "songs/song-17.mp3", "title": "Bracken Lane", "tool": "Sound"},
+  {"ai": false, "file": "songs/song-18.mp3", "credit": "A classical spasm · Harry Thomas (1916)", "url": "https://www.loc.gov/item/jukebox-20378/", "license": "Public domain in the US"},
+  {"ai": false, "file": "songs/song-19.mp3", "credit": "Polka scherzo · W. Eugene Page and Roy Butin (1909)", "url": "https://www.loc.gov/item/jukebox-127835/", "license": "Public domain in the US"},
+  {"ai": false, "file": "songs/song-20.mp3", "credit": "Devil's dream reel · John Witzmann (1921)", "url": "https://www.loc.gov/item/jukebox-41434/", "license": "Public domain in the US"},
+  {"ai": false, "file": "songs/song-21.mp3", "credit": "Medley of old-time reels · Charles D’Almaine (1905)", "url": "https://www.loc.gov/item/jukebox-248482/", "license": "Public domain in the US"},
+  {"ai": false, "file": "songs/song-22.mp3", "credit": "Sweet memories · Valentine Abt and Roy Butin (1908)", "url": "https://www.loc.gov/item/jukebox-126586/", "license": "Public domain in the US"},
+  {"ai": true, "file": "songs/song-23.mp3", "title": "Tin Roof Parade", "tool": "Sound"},
+  {"ai": true, "file": "songs/song-24.mp3", "title": "Rain on the Pavilion", "tool": "Sound"},
+];

@@ -2,7 +2,7 @@
   "regions": ["iad1"],
   "functions": {
     "api/leaderboard.js": {
-      "includeFiles": "{questions.js,media-catalog.js,email-catalog.js}"
+      "includeFiles": "{questions.js,media-catalog.js,email-catalog.js,song-catalog.js}"
     }
   }
 }

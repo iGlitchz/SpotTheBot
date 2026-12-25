@@ -9,6 +9,7 @@ const reportLimit = 900;
 const dayMilliseconds = 24 * 60 * 60 * 1000;
 const prefix = process.env.VERCEL_ENV === 'preview' ? 'preview/engagement' : 'engagement';
 const categoryIds = categories.map(({ id }) => id);
+const emptyCategory = { seconds: 0, started: 0, completed: 0 };
 
 class InputError extends Error {
   constructor(status) {
@@ -34,8 +35,8 @@ function readSnapshot(body, now) {
   }
 
   const stats = {};
-  for (const id of categoryIds) {
-    const item = body.categories?.[id];
+  for (const { id, beta } of categories) {
+    const item = body.categories?.[id] ?? (beta ? emptyCategory : undefined);
     if (!item || !wholeNumber(item.seconds, body.seconds) || !wholeNumber(item.started, 10000)
       || !wholeNumber(item.completed, item.started) || (!item.started && item.seconds)) {
       throw new InputError(400);
@@ -70,7 +71,7 @@ const blobStore = {
 
 function counters(entry) {
   return [entry.seconds, ...categoryIds.flatMap(id => {
-    const { seconds, started, completed } = entry.categories[id];
+    const { seconds, started, completed } = entry.categories[id] ?? emptyCategory;
     return [seconds, started, completed];
   })];
 }
@@ -112,7 +113,7 @@ function summarize(months, dates) {
       let started = 0;
       let completed = 0;
       for (const id of categoryIds) {
-        const stats = visit.categories[id];
+        const stats = visit.categories[id] ?? emptyCategory;
         const category = byCategory[id];
         category.seconds += stats.seconds;
         category.started += stats.started;

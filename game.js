@@ -42,10 +42,9 @@ function icon(name, className = '') {
   return `<svg aria-hidden="true" class="${className}"><use href="#${name}"/></svg>`;
 }
 
-function renderHome() {
-  const container = document.querySelector('#categories');
-  container.innerHTML = categories.map(({ id, name }) => `
-      <section class="category theme-${id}" aria-label="${name}">
+function renderCategory({ id, name }) {
+  return `
+      <section class="category theme-${id}" aria-label="${name}" data-board="${id}">
         <button type="button" class="tile" data-category="${id}">
           <span class="tile-art"><img src="assets/tile-${id}.svg" alt="" width="280" height="164"></span>
           <span class="tile-label">${name}<span class="tile-play">${icon('play')}</span></span>
@@ -54,15 +53,20 @@ function renderHome() {
           <h2>Leaderboard</h2>
           <ol></ol>
         </section>
-      </section>`).join('');
+      </section>`;
+}
+
+function renderHome() {
+  document.querySelector('#categories').innerHTML = categories.filter(category => !category.beta).map(renderCategory).join('');
+  document.querySelector('#beta-categories').innerHTML = categories.filter(category => category.beta).map(renderCategory).join('');
   renderLeaderboards();
 }
 
 function renderLeaderboards() {
-  const boards = home.querySelectorAll('.leaderboard ol');
   const scores = sharedBoard?.scores ?? playerScores;
-  categories.forEach((category, boardIndex) => {
-    boards[boardIndex].replaceChildren();
+  categories.forEach(category => {
+    const board = home.querySelector(`[data-board="${category.id}"] .leaderboard ol`);
+    board.replaceChildren();
     rankedScores(category, scores).forEach(({ name, score, player }, rankIndex) => {
       const rank = rankIndex + 1;
       const row = document.createElement('li');
@@ -75,7 +79,7 @@ function renderLeaderboards() {
       label.textContent = name;
       label.title = name;
       row.querySelector('.leader-score').textContent = score;
-      boards[boardIndex].append(row);
+      board.append(row);
     });
   });
 }
@@ -204,11 +208,11 @@ function renderQuestion() {
 }
 
 function clearExample() {
-  const video = example.querySelector('video');
-  if (video) {
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
+  const media = example.querySelector('video, audio');
+  if (media) {
+    media.pause();
+    media.removeAttribute('src');
+    media.load();
   }
   example.replaceChildren();
 }
@@ -232,7 +236,8 @@ function renderExample(question) {
   }
 
   const isVideo = round.category.id === 'videos';
-  const media = document.createElement(isVideo ? 'video' : 'img');
+  const isSong = round.category.id === 'songs';
+  const media = document.createElement(isVideo ? 'video' : isSong ? 'audio' : 'img');
   media.addEventListener('error', () => {
     if (!example.contains(media) || round.answered) return;
     const message = document.createElement('p');
@@ -256,11 +261,21 @@ function renderExample(question) {
     media.playsInline = true;
     media.preload = 'auto';
     media.setAttribute('aria-label', question.alt);
+  } else if (isSong) {
+    media.controls = true;
+    media.preload = 'metadata';
+    media.setAttribute('aria-label', 'Song excerpt to classify');
   } else {
     media.alt = question.alt;
   }
 
-  if (round.category.id === 'websites') {
+  if (isSong) {
+    const player = document.createElement('div');
+    player.className = 'song-player theme-songs';
+    player.innerHTML = '<img src="assets/tile-songs.svg" alt="" width="280" height="164">';
+    player.append(media);
+    example.append(player);
+  } else if (round.category.id === 'websites') {
     const shot = document.createElement('div');
     shot.className = 'site-shot';
     shot.innerHTML = '<div class="browser-mock"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div></div>';
@@ -273,7 +288,8 @@ function renderExample(question) {
 
 function renderCredit(question) {
   const { singular } = round.category;
-  source.textContent = question.url ? `${singular} from ` : `${singular} generated with ${question.tool || 'ChatGPT'} for ${document.title}`;
+  const generated = `generated with ${question.tool || 'ChatGPT'} for ${document.title}`;
+  source.textContent = question.url ? `${singular} from ` : `${question.title ? `${question.title} ·` : singular} ${generated}`;
   if (!question.url) return;
   const link = document.createElement('a');
   link.textContent = question.credit;
@@ -367,7 +383,7 @@ function showRoute() {
   window.scrollTo(0, 0);
 }
 
-document.querySelector('#categories').addEventListener('click', event => {
+home.addEventListener('click', event => {
   const tile = event.target.closest('[data-category]');
   if (tile) window.location.hash = tile.dataset.category;
 });

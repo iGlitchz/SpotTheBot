@@ -104,7 +104,7 @@ function readPlayerScores() {
   try {
     const saved = JSON.parse(localStorage.getItem(playerScoreKey));
     if (saved && typeof saved === 'object') {
-      return Object.fromEntries(Object.keys(previousSeeds).map(id => [
+      return Object.fromEntries(categories.map(({ id }) => [
         id,
         Array.isArray(saved[id]) ? saved[id].filter(entry => (
           entry && typeof entry.name === 'string' && entry.name.trim() && entry.name.length <= 20

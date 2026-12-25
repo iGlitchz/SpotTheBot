@@ -57,3 +57,22 @@ Use case: photorealistic-natural. Asset: one unframed 4:3 landscape image for a 
 ```text
 Use case: photorealistic-natural. Asset type: one unframed photo for a personal visual-media literacy quiz. Generate a single 4:5 portrait-ish handheld snapshot of an ordinary adult gray and white domestic shorthair cat halfway through stepping from a worn concrete sidewalk onto a single low pink-gray granite stoop outside a small anonymous neighborhood storefront. Cat facing left in partial profile with right forepaw lifting, tail lightly blurred, plausible proportions and limbs. Handheld phone held around hip height at 29 mm equivalent, f/2.2, ISO 400 around 1/90s. The photographer caught it by chance, a tiny clockwise camera tilt, negative space over the old brick at the top, cat toward lower-left away from the exact center, a strip of a blurred doormat enters along the right edge. Early overcast daylight between buildings, cool cast, bounce reflected warm brick, small local shadow under the cat. The litter-free lower sidewalk has a hairline crack and one damp section. Mild lens softness and real-looking sensor grain in dark areas, modest sharpening, very slight movement in the closer paw and tail, readable whiskers and eyes at naturally limited resolution. No cinematic depth-blur, no text, no logos, no watermarks, no humans. Ordinary, imperfect observational phone photography.
 ```
+
+## Songs beta
+
+The category uses 20-second instrumental excerpts. The AI entries are original clips generated with Sound for AI or Hey, Hi. The human recordings were published before 1923 and are in the U.S. public domain. They come from the [Citizen DJ public-domain audio release](https://citizen-dj.labs.loc.gov/public-domain-2022/) and retain their individual [Library of Congress, National Jukebox](https://www.loc.gov/collections/national-jukebox/about-this-collection/rights-and-access/) credits. All clips were trimmed, level-matched, and encoded as mono MP3.
+
+| Recording | Performer | Recorded |
+| --- | --- | --- |
+| [A classical spasm](https://www.loc.gov/item/jukebox-20378/) | Harry Thomas | 1916-12-04 |
+| [A rag-time episode](https://www.loc.gov/item/jukebox-129854/) | Fred Van Eps | 1911-01-31 |
+| [Desecration rag (A classic nightmare)](https://www.loc.gov/item/jukebox-134701/) | Felix Arndt | 1914-03-06 |
+| [Devil's dream reel](https://www.loc.gov/item/jukebox-41434/) | John Witzmann | 1921-06-30 |
+| [Don't leave me, daddy](https://www.loc.gov/item/jukebox-25136/) | Harold Veo’s Orchestra | 1917-06-29 |
+| [Laughing rag](https://www.loc.gov/item/jukebox-42053/) | Sam Moore and Horace Davis | 1921-08-24 |
+| [Medley of old-time reels](https://www.loc.gov/item/jukebox-248482/) | Charles D’Almaine | 1905-11-28 |
+| [Money blues](https://www.loc.gov/item/jukebox-19693/) | Joseph C. Smith’s Orchestra | 1916-09-25 |
+| [Polka scherzo](https://www.loc.gov/item/jukebox-127835/) | W. Eugene Page and Roy Butin | 1909-09-21 |
+| [Rose](https://www.loc.gov/item/jukebox-39353/) | All Star Trio Orchestra | 1921-02-02 |
+| [Sweet memories](https://www.loc.gov/item/jukebox-126586/) | Valentine Abt and Roy Butin | 1908-08-05 |
+| [West lawn polka](https://www.loc.gov/item/jukebox-259688/) | F. J. Bacon and Fred Bachman | 1912-04-15 |
