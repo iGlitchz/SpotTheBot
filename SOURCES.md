@@ -76,3 +76,9 @@ The category uses 20-second instrumental excerpts. The AI entries are original c
 | [Rose](https://www.loc.gov/item/jukebox-39353/) | All Star Trio Orchestra | 1921-02-02 |
 | [Sweet memories](https://www.loc.gov/item/jukebox-126586/) | Valentine Abt and Roy Butin | 1908-08-05 |
 | [West lawn polka](https://www.loc.gov/item/jukebox-259688/) | F. J. Bacon and Fred Bachman | 1912-04-15 |
+| [Al fresco : Intermezzo](https://www.loc.gov/item/jukebox-122399/) | Ossman–Dudley Trio | 1906-01-24 |
+| [Desert dreams](https://www.loc.gov/item/jukebox-36064/) | Green Brothers’ Novelty Band | 1920-03-25 |
+| [Roses at twilight](https://www.loc.gov/item/jukebox-34228/) | Yerkes Jazarimba Orchestra | 1919-12-11 |
+| [My isle of golden dreams](https://www.loc.gov/item/jukebox-34239/) | Selvin’s Novelty Orchestra | 1919-11-20 |
+| [Immortellen waltz](https://www.loc.gov/item/jukebox-130405/) | Victor Dance Orchestra | 1911-06-01 |
+| [Serenade](https://www.loc.gov/item/jukebox-134352/) | Vessella’s Italian Band | 1914-01-14 |
