@@ -66,28 +66,14 @@ The AI instrumentals are original clips generated with Sound for AI or Hey, Hi. 
 
 | Recording | Performer | Recorded |
 | --- | --- | --- |
-| [A classical spasm](https://www.loc.gov/item/jukebox-20378/) | Harry Thomas | 1916-12-04 |
-| [A rag-time episode](https://www.loc.gov/item/jukebox-129854/) | Fred Van Eps | 1911-01-31 |
-| [Desecration rag (A classic nightmare)](https://www.loc.gov/item/jukebox-134701/) | Felix Arndt | 1914-03-06 |
-| [Devil's dream reel](https://www.loc.gov/item/jukebox-41434/) | John Witzmann | 1921-06-30 |
-| [Don't leave me, daddy](https://www.loc.gov/item/jukebox-25136/) | Harold Veo’s Orchestra | 1917-06-29 |
 | [Laughing rag](https://www.loc.gov/item/jukebox-42053/) | Sam Moore and Horace Davis | 1921-08-24 |
-| [Medley of old-time reels](https://www.loc.gov/item/jukebox-248482/) | Charles D’Almaine | 1905-11-28 |
 | [Money blues](https://www.loc.gov/item/jukebox-19693/) | Joseph C. Smith’s Orchestra | 1916-09-25 |
-| [Polka scherzo](https://www.loc.gov/item/jukebox-127835/) | W. Eugene Page and Roy Butin | 1909-09-21 |
 | [Rose](https://www.loc.gov/item/jukebox-39353/) | All Star Trio Orchestra | 1921-02-02 |
-| [Sweet memories](https://www.loc.gov/item/jukebox-126586/) | Valentine Abt and Roy Butin | 1908-08-05 |
-| [West lawn polka](https://www.loc.gov/item/jukebox-259688/) | F. J. Bacon and Fred Bachman | 1912-04-15 |
 | [Al fresco : Intermezzo](https://www.loc.gov/item/jukebox-122399/) | Ossman–Dudley Trio | 1906-01-24 |
-| [Desert dreams](https://www.loc.gov/item/jukebox-36064/) | Green Brothers’ Novelty Band | 1920-03-25 |
-| [Roses at twilight](https://www.loc.gov/item/jukebox-34228/) | Yerkes Jazarimba Orchestra | 1919-12-11 |
-| [My isle of golden dreams](https://www.loc.gov/item/jukebox-34239/) | Selvin’s Novelty Orchestra | 1919-11-20 |
-| [Immortellen waltz](https://www.loc.gov/item/jukebox-130405/) | Victor Dance Orchestra | 1911-06-01 |
-| [Serenade](https://www.loc.gov/item/jukebox-134352/) | Vessella’s Italian Band | 1914-01-14 |
 
 ### Modern vocal excerpts
 
-These are 20-second stereo excerpts from recordings explicitly released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). They are level-matched and start in sections with sung lyrics.
+Each recording was trimmed to a 20-second vocal excerpt, level-matched, faded at both ends and encoded as a stereo MP3. Josh Woodward’s recordings use [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) or [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as linked in each in-game credit. The other vocal recordings use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 | Recording | Credit | Quiz answer |
 | --- | --- | --- |
@@ -99,3 +85,53 @@ These are 20-second stereo excerpts from recordings explicitly released under [C
 | [Reincarnation](https://freemusicarchive.org/music/holiznacc0/washed-up/reincarnation/) | HoliznaCC0 | Human-made |
 | [Under the Orange Lights](https://archive.org/details/ai-new-wave) | James E. Petts | AI-generated |
 | [Liz Berg of the radio](https://freemusicarchive.org/music/Monplaisir/THIS_IS_FOR_LIZ_BERG_of_the_radio/liz_berg_extended/) | Monplaisir | Human-made |
+| [A Thousand Skins (Part 1)](https://freemusicarchive.org/music/Josh_Woodward/Ashes/JoshWoodward-Ashes-11-AThousandSkinsPt1/) | Josh Woodward (CC BY 3.0) | Human-made |
+| [Fire in your Hands](https://archive.org/details/ai-rock-music) | James E. Petts | AI-generated |
+| [Bags of Water](https://freemusicarchive.org/music/Josh_Woodward/The_Beautiful_Machine/JoshWoodward-BagsOfWater-Standalone/) | Josh Woodward (CC BY 4.0) | Human-made |
+| [Memory Replaced](https://freemusicarchive.org/music/Josh_Woodward/The_Beautiful_Machine/JoshWoodward-TBM-06-MemoryReplaced/) | Josh Woodward (CC BY 4.0) | Human-made |
+| [Turn to Me](https://archive.org/details/ai-italo-disco) | James E. Petts | AI-generated |
+| [Set the World in Motion](https://archive.org/details/ai-synthpop) | James E. Petts | AI-generated |
+| [Motionless Land](https://freemusicarchive.org/music/Josh_Woodward/Ashes/JoshWoodward-Ashes-12-MotionlessLand/) | Josh Woodward (CC BY 3.0) | Human-made |
+| [North Star](https://archive.org/details/ai-eurodisco) | James E. Petts | AI-generated |
+| [The Snail and the Moss](https://archive.org/details/ai-rock-music) | James E. Petts | AI-generated |
+| [Sugar rush](https://archive.org/details/ai-synthpop) | James E. Petts | AI-generated |
+| [I'm Gonna' Work](https://freemusicarchive.org/music/holiznacc0/everything-hurts/im-gonna-work/) | HoliznaCC0 | Human-made |
+| [Synthetic Heartbeat](https://archive.org/details/ai-synthpop) | James E. Petts | AI-generated |
+| [The Farmer And The Idea](https://freemusicarchive.org/music/holiznacc0/washed-up/the-farmer-and-the-idea/) | HoliznaCC0 | Human-made |
+| [Danger! Danger!](https://archive.org/details/ai-synthpop) | James E. Petts | AI-generated |
+| [Tick Tock](https://freemusicarchive.org/music/Josh_Woodward/The_Beautiful_Machine/JoshWoodward-TBM-07-TickTock/) | Josh Woodward (CC BY 4.0) | Human-made |
+| [For The Love Of God](https://freemusicarchive.org/music/holiznacc0/washed-up/for-the-love-of-god/) | HoliznaCC0 | Human-made |
+| [Digital heart](https://archive.org/details/ai-eurodisco) | James E. Petts | AI-generated |
+| [Thunder After Midnight](https://archive.org/details/ai-eurodisco) | James E. Petts | AI-generated |
+| [Dancing in Paris](https://archive.org/details/ai-eurodisco) | James E. Petts | AI-generated |
+| [Wide Open Spaces](https://freemusicarchive.org/music/holiznacc0/washed-up/wide-open-spaces/) | HoliznaCC0 | Human-made |
+| [Together On Our Own](https://freemusicarchive.org/music/Josh_Woodward/Ashes/JoshWoodward-Ashes-08-TogetherOnOurOwn/) | Josh Woodward (CC BY 3.0) | Human-made |
+| [The Fish on Bicycles](https://archive.org/details/ai-rock-music) | James E. Petts | AI-generated |
+| [Evolution](https://freemusicarchive.org/music/Josh_Woodward/The_Beautiful_Machine/JoshWoodward-TBM-05-Evolution/) | Josh Woodward (CC BY 4.0) | Human-made |
+| [Ballad of the Last Song Writer](https://freemusicarchive.org/music/holiznacc0/everything-hurts/ballad-of-the-last-song-writer/) | HoliznaCC0 | Human-made |
+| [Set the Music Free](https://archive.org/details/ai-new-wave) | James E. Petts | AI-generated |
+| [Let It In](https://freemusicarchive.org/music/Josh_Woodward/Ashes/JoshWoodward-Ashes-01-LetItIn/) | Josh Woodward (CC BY 3.0) | Human-made |
+| [Cool Blue Air](https://archive.org/details/ai-rock-music) | James E. Petts | AI-generated |
+| [This Wolf Ain't No Teenager](https://freemusicarchive.org/music/holiznacc0/washed-up/this-wolf-aint-no-teenager/) | HoliznaCC0 | Human-made |
+| [The Last Status](https://archive.org/details/ai-rock-music) | James E. Petts | AI-generated |
+| [Space Mountain](https://freemusicarchive.org/music/holiznacc0/washed-up/space-mountain/) | HoliznaCC0 | Human-made |
+| [Already There](https://freemusicarchive.org/music/Josh_Woodward/Ashes/JoshWoodward-Ashes-07-AlreadyThere/) | Josh Woodward (CC BY 3.0) | Human-made |
+| [Airplane Mode](https://freemusicarchive.org/music/Josh_Woodward/The_Beautiful_Machine/JoshWoodward-TBM-11-AirplaneMode/) | Josh Woodward (CC BY 4.0) | Human-made |
+| [You Don’t Decide](https://archive.org/details/ai-new-wave) | James E. Petts | AI-generated |
+| [The Dull Blade Of Repetition](https://freemusicarchive.org/music/holiznacc0/washed-up/the-dull-blade-of-repetition/) | HoliznaCC0 | Human-made |
+| [Engine Jim](https://freemusicarchive.org/music/holiznacc0/everything-hurts/engine-jim/) | HoliznaCC0 | Human-made |
+| [Anchor](https://freemusicarchive.org/music/Josh_Woodward/Ashes/JoshWoodward-Ashes-06-Anchor/) | Josh Woodward (CC BY 3.0) | Human-made |
+| [If Only to Kill](https://freemusicarchive.org/music/holiznacc0/everything-hurts/if-only-to-kill/) | HoliznaCC0 | Human-made |
+| [Riding Through the Night](https://archive.org/details/ai-eurodisco) | James E. Petts | AI-generated |
+| [You Can Hear It Here](https://archive.org/details/ai-new-wave) | James E. Petts | AI-generated |
+| [Echoes on a Wire](https://archive.org/details/ai-new-wave) | James E. Petts | AI-generated |
+| [Fake Tears, the Georgia Years](https://freemusicarchive.org/music/holiznacc0/everything-hurts/fake-tears-the-georgia-years/) | HoliznaCC0 | Human-made |
+| [Broad Street](https://archive.org/details/ai-rock-music) | James E. Petts | AI-generated |
+| [Swimming in Turpentine](https://freemusicarchive.org/music/Josh_Woodward/Ashes/JoshWoodward-Ashes-10-SwimmingInTurpentine/) | Josh Woodward (CC BY 3.0) | Human-made |
+| [Yellow bloom](https://archive.org/details/ai-synthpop) | James E. Petts | AI-generated |
+| [Shot Down](https://freemusicarchive.org/music/Josh_Woodward/The_Beautiful_Machine/JoshWoodward-TBM-02-ShotDown/) | Josh Woodward (CC BY 4.0) | Human-made |
+| [Spin That Night Away](https://archive.org/details/ai-synthpop) | James E. Petts | AI-generated |
+| [It's Raining](https://archive.org/details/ai-synthpop) | James E. Petts | AI-generated |
+| [The Handyman's Lament](https://freemusicarchive.org/music/Josh_Woodward/Ashes/JoshWoodward-Ashes-05-TheHandymansLament/) | Josh Woodward (CC BY 3.0) | Human-made |
+| [Window Shopping](https://archive.org/details/ai-synthpop) | James E. Petts | AI-generated |
+| [Wide Open](https://archive.org/details/ai-synthpop) | James E. Petts | AI-generated |
