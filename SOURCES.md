@@ -60,7 +60,9 @@ Use case: photorealistic-natural. Asset type: one unframed photo for a personal 
 
 ## Songs beta
 
-The category uses 20-second instrumental excerpts. The AI entries are original clips generated with Sound for AI or Hey, Hi. The human recordings were published before 1923 and are in the U.S. public domain. They come from the [Citizen DJ public-domain audio release](https://citizen-dj.labs.loc.gov/public-domain-2022/) and retain their individual [Library of Congress, National Jukebox](https://www.loc.gov/collections/national-jukebox/about-this-collection/rights-and-access/) credits. All clips were trimmed, level-matched, and encoded as mono MP3.
+### Instrumental excerpts
+
+The AI instrumentals are original clips generated with Sound for AI or Hey, Hi. The human instrumentals were published before 1923 and are in the U.S. public domain. They come from the [Citizen DJ public-domain audio release](https://citizen-dj.labs.loc.gov/public-domain-2022/) and retain their individual [Library of Congress, National Jukebox](https://www.loc.gov/collections/national-jukebox/about-this-collection/rights-and-access/) credits. These excerpts are level-matched, 20-second mono MP3s.
 
 | Recording | Performer | Recorded |
 | --- | --- | --- |
@@ -82,3 +84,18 @@ The category uses 20-second instrumental excerpts. The AI entries are original c
 | [My isle of golden dreams](https://www.loc.gov/item/jukebox-34239/) | Selvin’s Novelty Orchestra | 1919-11-20 |
 | [Immortellen waltz](https://www.loc.gov/item/jukebox-130405/) | Victor Dance Orchestra | 1911-06-01 |
 | [Serenade](https://www.loc.gov/item/jukebox-134352/) | Vessella’s Italian Band | 1914-01-14 |
+
+### Modern vocal excerpts
+
+These are 20-second stereo excerpts from recordings explicitly released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). They are level-matched and start in sections with sung lyrics.
+
+| Recording | Credit | Quiz answer |
+| --- | --- | --- |
+| [Let me bring you back](https://archive.org/details/ai-italo-disco) | James E. Petts | AI-generated |
+| [Girl From the City of Steel](https://freemusicarchive.org/music/holiznacc0/everything-hurts/girl-from-the-city-of-steel/) | HoliznaCC0 | Human-made |
+| [Gimme’ Back My Shoelaces](https://freemusicarchive.org/music/holiznacc0/washed-up/gimme-back-my-shoelaces/) | HoliznaCC0 | Human-made |
+| [Love on Low Battery](https://archive.org/details/ai-rock-music) | James E. Petts | AI-generated |
+| [Midnight Escape](https://archive.org/details/ai-synthpop) | James E. Petts | AI-generated |
+| [Reincarnation](https://freemusicarchive.org/music/holiznacc0/washed-up/reincarnation/) | HoliznaCC0 | Human-made |
+| [Under the Orange Lights](https://archive.org/details/ai-new-wave) | James E. Petts | AI-generated |
+| [Liz Berg of the radio](https://freemusicarchive.org/music/Monplaisir/THIS_IS_FOR_LIZ_BERG_of_the_radio/liz_berg_extended/) | Monplaisir | Human-made |

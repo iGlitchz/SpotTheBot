@@ -37,4 +37,12 @@ questions.songs = [
   {"ai": false, "file": "songs/song-34.mp3", "credit": "Desert dreams · Green Brothers’ Novelty Band (1920)", "url": "https://www.loc.gov/item/jukebox-36064/", "license": "Public domain in the US"},
   {"ai": true, "file": "songs/song-35.mp3", "title": "The Last Streetcar", "tool": "Sound"},
   {"ai": false, "file": "songs/song-36.mp3", "credit": "Al fresco : Intermezzo · Ossman–Dudley Trio (1906)", "url": "https://www.loc.gov/item/jukebox-122399/", "license": "Public domain in the US"},
+  {"ai": true, "file": "songs/song-37.mp3", "credit": "Let me bring you back · James E. Petts", "url": "https://archive.org/details/ai-italo-disco", "license": "CC0 1.0"},
+  {"ai": false, "file": "songs/song-38.mp3", "credit": "Girl From the City of Steel · HoliznaCC0", "url": "https://freemusicarchive.org/music/holiznacc0/everything-hurts/girl-from-the-city-of-steel/", "license": "CC0 1.0"},
+  {"ai": false, "file": "songs/song-39.mp3", "credit": "Gimme’ Back My Shoelaces · HoliznaCC0", "url": "https://freemusicarchive.org/music/holiznacc0/washed-up/gimme-back-my-shoelaces/", "license": "CC0 1.0"},
+  {"ai": true, "file": "songs/song-40.mp3", "credit": "Love on Low Battery · James E. Petts", "url": "https://archive.org/details/ai-rock-music", "license": "CC0 1.0"},
+  {"ai": true, "file": "songs/song-41.mp3", "credit": "Midnight Escape · James E. Petts", "url": "https://archive.org/details/ai-synthpop", "license": "CC0 1.0"},
+  {"ai": false, "file": "songs/song-42.mp3", "credit": "Reincarnation · HoliznaCC0", "url": "https://freemusicarchive.org/music/holiznacc0/washed-up/reincarnation/", "license": "CC0 1.0"},
+  {"ai": true, "file": "songs/song-43.mp3", "credit": "Under the Orange Lights · James E. Petts", "url": "https://archive.org/details/ai-new-wave", "license": "CC0 1.0"},
+  {"ai": false, "file": "songs/song-44.mp3", "credit": "Liz Berg of the radio · Monplaisir", "url": "https://freemusicarchive.org/music/Monplaisir/THIS_IS_FOR_LIZ_BERG_of_the_radio/liz_berg_extended/", "license": "CC0 1.0"},
 ];
