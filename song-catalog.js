@@ -1,3 +1,5 @@
+'use strict';
+
 questions.songs = [
   {"ai": false, "file": "songs/song-01.mp3", "credit": "Laughing rag · Sam Moore and Horace Davis (1921)", "url": "https://www.loc.gov/item/jukebox-42053/", "license": "Public domain in the US"},
   {"ai": true, "file": "songs/song-03.mp3", "title": "After the Orchard", "tool": "Sound"},
