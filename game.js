@@ -36,6 +36,7 @@ const rotations = new Map();
 let sharedBoard;
 let boardRequest;
 let round;
+let songPlayer;
 let lastQuip;
 
 function icon(name, className = '') {
@@ -208,6 +209,8 @@ function renderQuestion() {
 }
 
 function clearExample() {
+  songPlayer?.destroy();
+  songPlayer = undefined;
   const media = example.querySelector('video, audio');
   if (media) {
     media.pause();
@@ -243,6 +246,7 @@ function renderExample(question) {
     const message = document.createElement('p');
     message.className = 'media-error';
     message.textContent = `${round.category.singular} unavailable`;
+    clearExample();
     example.replaceChildren(message);
     for (const button of choices) button.disabled = true;
     verdict.textContent = '';
@@ -262,7 +266,6 @@ function renderExample(question) {
     media.preload = 'auto';
     media.setAttribute('aria-label', question.alt);
   } else if (isSong) {
-    media.controls = true;
     media.preload = 'metadata';
     media.setAttribute('aria-label', 'Song excerpt to classify');
   } else {
@@ -270,11 +273,8 @@ function renderExample(question) {
   }
 
   if (isSong) {
-    const player = document.createElement('div');
-    player.className = 'song-player theme-songs';
-    player.innerHTML = '<img src="assets/tile-songs.svg" alt="" width="280" height="164">';
-    player.append(media);
-    example.append(player);
+    songPlayer = createSongPlayer(media, question);
+    example.append(songPlayer.element);
   } else if (round.category.id === 'websites') {
     const shot = document.createElement('div');
     shot.className = 'site-shot';
@@ -334,6 +334,7 @@ function answer(guess) {
   }
   verdict.textContent = `${correct ? 'Correct' : 'Incorrect'} · ${question.ai ? 'AI' : 'Not AI'}`;
   renderCredit(question);
+  songPlayer?.revealArtist();
   next.textContent = round.lives === 0 ? 'Results' : 'Next';
   reveal.hidden = false;
   verdict.focus({ preventScroll: true });

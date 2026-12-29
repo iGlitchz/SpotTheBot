@@ -60,20 +60,9 @@ Use case: photorealistic-natural. Asset type: one unframed photo for a personal 
 
 ## Songs beta
 
-### Instrumental excerpts
-
-The AI instrumentals are original clips generated with Sound for AI or Hey, Hi. The human instrumentals were published before 1923 and are in the U.S. public domain. They come from the [Citizen DJ public-domain audio release](https://citizen-dj.labs.loc.gov/public-domain-2022/) and retain their individual [Library of Congress, National Jukebox](https://www.loc.gov/collections/national-jukebox/about-this-collection/rights-and-access/) credits. These excerpts are level-matched, 20-second mono MP3s.
-
-| Recording | Performer | Recorded |
-| --- | --- | --- |
-| [Laughing rag](https://www.loc.gov/item/jukebox-42053/) | Sam Moore and Horace Davis | 1921-08-24 |
-| [Money blues](https://www.loc.gov/item/jukebox-19693/) | Joseph C. Smith’s Orchestra | 1916-09-25 |
-| [Rose](https://www.loc.gov/item/jukebox-39353/) | All Star Trio Orchestra | 1921-02-02 |
-| [Al fresco : Intermezzo](https://www.loc.gov/item/jukebox-122399/) | Ossman–Dudley Trio | 1906-01-24 |
-
 ### Modern vocal excerpts
 
-Each recording was trimmed to a 20-second vocal excerpt, level-matched, faded at both ends and encoded as a stereo MP3. Josh Woodward’s recordings use [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) or [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as linked in each in-game credit. The other vocal recordings use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Each recording was trimmed to a 20-second vocal excerpt, level-matched, faded at both ends and encoded as a stereo MP3. Josh Woodward’s recordings use [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) or [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as linked in each in-game credit. Kellee Maize, Mise Darling, Mild Wild, David Mumford, Chowstér and Lynn Cole use CC BY 4.0. The remaining vocal recordings use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 | Recording | Credit | Quiz answer |
 | --- | --- | --- |
@@ -135,3 +124,29 @@ Each recording was trimmed to a 20-second vocal excerpt, level-matched, faded at
 | [The Handyman's Lament](https://freemusicarchive.org/music/Josh_Woodward/Ashes/JoshWoodward-Ashes-05-TheHandymansLament/) | Josh Woodward (CC BY 3.0) | Human-made |
 | [Window Shopping](https://archive.org/details/ai-synthpop) | James E. Petts | AI-generated |
 | [Wide Open](https://archive.org/details/ai-synthpop) | James E. Petts | AI-generated |
+| [Darling Corina [DEMO BONUS TRACK]](https://freemusicarchive.org/music/David_Mumford/Night_Moves/David_Mumford_-_Darling_Corina/) | David Mumford (CC BY 4.0) | Human-made |
+| [Grey Sky Blues](https://archive.org/details/ai-blues) | James E. Petts (CC0 1.0) | AI-generated |
+| [In Tune - Remix 2 (2017 brand new!)](https://freemusicarchive.org/music/Kellee_Maize/The_Remixes/In_Tune_-_Remix_2/) | Kellee Maize (CC BY 4.0) | Human-made |
+| [Clear Enough for Me](https://archive.org/details/ai-country-western-music) | James E. Petts (CC0 1.0) | AI-generated |
+| [Wavy Daisy](https://freemusicarchive.org/music/Mild_Wild/a-medium-weekend-b-wavy-daisy/wavy-daisy/) | Mild Wild (CC BY 4.0) | Human-made |
+| [No Substitutions](https://archive.org/details/ai-disco) | James E. Petts (CC0 1.0) | AI-generated |
+| [Young Lovers](https://freemusicarchive.org/music/Mise/Rebel_1433/Mise_Darling_-_Rebel_-_14_Young_Lovers_1196/) | Mise Darling (CC BY 4.0) | Human-made |
+| [Love Conquers All](https://archive.org/details/ai-power-ballads) | James E. Petts (CC0 1.0) | AI-generated |
+| [Gotta Love Me](https://freemusicarchive.org/music/Kellee_Maize/The_5th_Element/03_Gotta_Love_Me/) | Kellee Maize (CC BY 4.0) | Human-made |
+| [Sign It, Baby](https://archive.org/details/ai-jazz-standards) | James E. Petts (CC0 1.0) | AI-generated |
+| [Sleep Right](https://freemusicarchive.org/music/Mise/Rebel_1433/Mise_Darling_-_Rebel_-_13_Sleep_Right_1925/) | Mise Darling (CC BY 4.0) | Human-made |
+| [January Blues](https://archive.org/details/ai-blues) | James E. Petts (CC0 1.0) | AI-generated |
+| [Dancing With Lightning](https://freemusicarchive.org/music/Kellee_Maize/The_5th_Element/01_Dancing_With_Lightning/) | Kellee Maize (CC BY 4.0) | Human-made |
+| [Local Hearts](https://archive.org/details/ai-power-ballads) | James E. Petts (CC0 1.0) | AI-generated |
+| [Anyway](https://freemusicarchive.org/music/Kellee_Maize/The_5th_Element/02_Anyway/) | Kellee Maize (CC BY 4.0) | Human-made |
+| [We’ll Meet Again](https://archive.org/details/well-meet-again_202511) | Chowstér (CC BY 4.0) | AI-generated |
+| [Love Me, Just Tonight](https://freemusicarchive.org/music/Mise/Rebel_1433/Mise_Darling_-_Rebel_-_04_Love_Me_Just_Tonight_1606/) | Mise Darling (CC BY 4.0) | Human-made |
+| [Vision](https://freemusicarchive.org/music/Kellee_Maize/The_5th_Element/05_Vision/) | Kellee Maize (CC BY 4.0) | Human-made |
+| [Can't Stop My Brain](https://archive.org/details/saferoom) | Lynn Cole (CC BY 4.0) | AI-generated |
+| [Sip They Hate](https://archive.org/details/sip-they-hate) | Scott Lowry (Paul Patrick) (CC0 1.0) | AI-generated |
+| [Ignite the Future](https://archive.org/details/20251118_20251118_1758) | Chowstér (CC BY 4.0) | AI-generated |
+| [Iconic](https://freemusicarchive.org/music/Mise/Rebel_1433/Mise_Darling_-_Rebel_-_07_Iconic_1406/) | Mise Darling (CC BY 4.0) | Human-made |
+
+### Song reveal images
+
+Free Music Archive profile thumbnails for [Josh Woodward](https://freemusicarchive.org/music/Josh_Woodward/), [holiznacc0](https://freemusicarchive.org/music/holiznacc0/), [Monplaisir](https://freemusicarchive.org/music/Monplaisir/), [David Mumford](https://freemusicarchive.org/music/David_Mumford/), [Kellee Maize](https://freemusicarchive.org/music/Kellee_Maize/), [Mild Wild](https://freemusicarchive.org/music/Mild_Wild/), [Mise](https://freemusicarchive.org/music/Mise/). AI creator profile images come from [Lynn Cole](https://archive.org/details/@lynn_cole313), [Chowstér](https://archive.org/details/@chowst_r_royalty_free) and [Scott Lowry’s Digital Areopagus Radio](https://archive.org/details/@paul_patrick512). James E. Petts collections use the Internet Archive cover thumbnail at `https://archive.org/services/img/{identifier}` for the linked release because [the uploader](https://archive.org/details/@jamespetts) has a default avatar. Image credits are separate from audio licenses.
