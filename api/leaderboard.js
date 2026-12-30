@@ -11,9 +11,11 @@ const { categories, makeRoundDeck, validRotation, roundDeckAt, rankedScores } = 
 const catalogSource = ['questions.js', 'media-catalog.js', 'email-catalog.js']
   .map(file => readFileSync(path.join(__dirname, '..', file), 'utf8')).join('\n');
 const songSource = readFileSync(path.join(__dirname, '..', 'song-catalog.js'), 'utf8');
-const catalog = runInNewContext(`${catalogSource}\n${songSource}\nquestions;`);
-const catalogVersion = createHash('sha256').update(catalogSource).digest('hex').slice(0, 16);
-const songVersion = createHash('sha256').update(songSource).digest('hex').slice(0, 16);
+const dailySource = ['daily-catalog.js', 'daily.js']
+  .map(file => readFileSync(path.join(__dirname, '..', file), 'utf8')).join('\n');
+const { regularItems, releasedCount } = runInNewContext(`${catalogSource}\n${songSource}\n${dailySource}\n({ regularItems, releasedCount });`);
+const catalogVersion = createHash('sha256').update(catalogSource + dailySource).digest('hex').slice(0, 16);
+const songVersion = createHash('sha256').update(songSource + dailySource).digest('hex').slice(0, 16);
 const roundLifetime = 24 * 60 * 60 * 1000;
 const boardFile = process.env.VERCEL_ENV === 'preview' ? 'preview/leaderboards.json' : 'leaderboards.json';
 
@@ -31,9 +33,9 @@ function sign(payload, secret) {
 function issueRound(category, secret, rotation) {
   const { seed, position } = validRotation(rotation)
     ? rotation : { seed: randomInt(0x100000000), position: 0 };
-  const claims = { category, seed, position, id: randomUUID(), expires: Date.now() + roundLifetime, version: category === 'songs' ? songVersion : catalogVersion };
+  const claims = { released: releasedCount(), category, seed, position, id: randomUUID(), expires: Date.now() + roundLifetime, version: category === 'songs' ? songVersion : catalogVersion };
   const payload = Buffer.from(JSON.stringify(claims)).toString('base64url');
-  return { seed, position, token: `${payload}.${sign(payload, secret).toString('base64url')}` };
+  return { seed, position, released: claims.released, token: `${payload}.${sign(payload, secret).toString('base64url')}` };
 }
 
 function readRound(token, secret) {
@@ -51,11 +53,11 @@ function readRound(token, secret) {
   return claims;
 }
 
-function scoreRound({ category, seed, position = 0 }, answers) {
+function scoreRound({ category, seed, position = 0, released }, answers) {
   if (typeof answers !== 'string' || !/^[01-]{3,32000}$/.test(answers)) {
     throw new RequestError(400, 'A completed round is required to save a shared score.');
   }
-  const items = catalog[category];
+  const items = regularItems(category, released);
   let { pass, index, deck } = roundDeckAt(items, seed, position);
   let lives = 3;
   let score = 0;

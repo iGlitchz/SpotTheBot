@@ -121,9 +121,10 @@ function createSongPlayer(audio, question) {
   sync();
 
   function revealArtist() {
-    const [title, artist] = question.credit.replace(' (edited excerpt)', '').split(' · ');
+    const { title, artist } = question;
     find('.song-info strong').textContent = title;
     find('.song-info div span').textContent = question.ai ? 'AI music by ' + artist : artist;
+    if (question.file.startsWith('daily/')) return;
     const url = new URL(question.url);
     const collection = url.pathname.split('/')[2];
     const photo = new Image();

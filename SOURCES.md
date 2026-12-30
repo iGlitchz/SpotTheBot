@@ -1,5 +1,13 @@
 # AI or Hey, Hi source notes
 
+## Daily Load
+
+The first 40 editions run from December 29, 2026 through February 6, 2027, inclusive, in America/New_York. Each entry of `daily-catalog.js` contains five questions with source information and one weekday game. To extend the run, append entries in calendar order, add the files under `assets/daily/`, and run `node build-song-waves.js`. Update the test dates and length for the longer run. The browser and leaderboard both use `daily.js`. A regular game uses the catalog available when it starts, including every previous daily edition. Daily results are unranked.
+
+The images use the WasItAIGenerated benchmark described below. The human video excerpts use the [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree). Generated clips come from [Synthetic Street Scenes, Mehmet Kerem Turkcan, Columbia University, Center for Smart Streetscapes (CS3)](https://huggingface.co/datasets/mehmetkeremturkcan/SyntheticStreetScenes), CC BY 4.0, generated with MiniMax H3. See [the model notice](assets/daily/NOTICE.txt). Videos were shortened, muted and transcoded. Photos and page captures were resized and converted to WebP.
+
+The website examples are TemplateMo previews and adaptations of MIT-licensed Landfolio themes with new branding and copy. The music excerpts use individual credits and licenses in the catalog. They have been trimmed, normalized and faded. The AI label includes recordings with AI-generated music or vocals and human contributions. Email bodies pair short [W3C www-style excerpts from January 2010](https://lists.w3.org/Archives/Public/www-style/2010Jan/) with fictional messages. Sender labels and subject lines were edited for the quiz. The weekday games use public-domain books linked through Project Gutenberg with punctuation and case adjusted for display. The invented alternatives were written for this game.
+
 Each question's credit and source link appear after the guess. The linked assets are bundled in `assets/` for local play. Third-party license texts for the website samples and fonts are included in that directory.
 
 The game and logo previews use [Switzer from Fontshare](https://www.fontshare.com/fonts/switzer) under the ITF Free Font License included in `assets/ITF-FFL-Switzer.txt`. The public repository loads Switzer from Fontshare’s CDN. A local copy at `assets/switzer.woff2` allows offline use.

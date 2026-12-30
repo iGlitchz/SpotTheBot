@@ -58,9 +58,25 @@ function renderCategory({ id, name }) {
 }
 
 function renderHome() {
-  document.querySelector('#categories').innerHTML = categories.filter(category => !category.beta).map(renderCategory).join('');
-  document.querySelector('#beta-categories').innerHTML = categories.filter(category => category.beta).map(renderCategory).join('');
+  document.querySelector('#categories').innerHTML = categories.map(renderCategory).join('');
+  renderDailyTile();
   renderLeaderboards();
+}
+
+function renderDailyTile() {
+  const edition = dailyEdition();
+  const panel = document.querySelector('#beta-categories');
+  const status = edition ? edition.deck.at(-1).name : 'This series has ended.';
+  panel.innerHTML = `
+    <button class="daily-tile theme-daily" data-category="daily" type="button" ${edition ? '' : 'disabled'}>
+      <span class="tile-art"><img src="assets/tile-daily.svg" alt=""></span>
+      <span class="daily-copy">
+        <strong>Daily Load ${edition ? '· ' + edition.label : ''}</strong>
+        <span>${edition ? 'Five categories + ' + status : status}</span>
+        <small>${edition ? 'New at midnight ET' : 'Play the collection in Categories'}</small>
+      </span>
+      <span class="tile-play">${icon('play')}</span>
+    </button>`;
 }
 
 function renderLeaderboards() {
@@ -121,11 +137,12 @@ function rotationKey(category) {
   return `spot-bot-${category.singular.toLowerCase()}-rotation-v1`;
 }
 
-function readRotation(category) {
-  const current = rotations.get(category.id);
+function readRotation(category, size) {
+  const cached = rotations.get(category.id);
+  const current = cached?.size === size ? cached : undefined;
   try {
     const saved = JSON.parse(localStorage.getItem(rotationKey(category)));
-    if (saved?.size === questions[category.id].length && validRotation(saved)) {
+    if (saved?.size === size && validRotation(saved)) {
       if (current?.seed === saved.seed && current.position > saved.position) return current;
       return saved;
     }
@@ -138,9 +155,9 @@ function readRotation(category) {
 function rememberQuestion() {
   const { category, seed } = round;
   const position = round.startPosition + round.number;
-  const saved = readRotation(category);
+  const saved = readRotation(category, round.items.length);
   if (saved?.seed === seed && saved.position >= position) return;
-  const next = { seed, position, size: questions[category.id].length };
+  const next = { seed, position, size: round.items.length };
   rotations.set(category.id, next);
   try {
     localStorage.setItem(rotationKey(category), JSON.stringify(next));
@@ -151,8 +168,14 @@ function rememberQuestion() {
 
 async function start(category) {
   engagement?.endRound();
-  const rotation = readRotation(category);
-  const activeRound = { category, seed: rotation?.seed, startPosition: rotation?.position ?? 0, number: 1, lives: 3, score: 0, answers: [], answered: false };
+  const daily = category.id === 'daily' && dailyEdition();
+  if (category.id === 'daily' && !daily) {
+    window.location.hash = '';
+    return;
+  }
+  const items = daily ? daily.deck : regularItems(category.id, releasedCount());
+  const rotation = daily ? null : readRotation(category, items.length);
+  const activeRound = { category, items, daily, seed: rotation?.seed, startPosition: rotation?.position ?? 0, number: 1, lives: 3, score: 0, answers: [], answered: false };
   round = activeRound;
   home.hidden = true;
   game.hidden = false;
@@ -161,10 +184,17 @@ async function start(category) {
   result.hidden = true;
   clearExample();
   const title = document.querySelector('#round-title');
+  document.querySelector('#choices').hidden = false;
   title.textContent = category.name;
   title.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 
+  document.querySelector('#lives').hidden = Boolean(daily);
+  if (daily) {
+    Object.assign(round, { deck: items, index: 0 });
+    renderQuestion();
+    return;
+  }
   if (leaderboardEndpoint) {
     reveal.hidden = true;
     choices.forEach(button => { button.disabled = true; });
@@ -173,6 +203,7 @@ async function start(category) {
     example.textContent = 'Loading question…';
     try {
       const ticket = await leaderboardRequest({ action: 'start', category: category.id, rotation });
+      activeRound.items = regularItems(category.id, ticket.released);
       activeRound.seed = ticket.seed;
       activeRound.token = ticket.token;
       activeRound.startPosition = ticket.position ?? 0;
@@ -182,7 +213,7 @@ async function start(category) {
   }
   if (round !== activeRound) return;
   activeRound.seed ??= crypto.getRandomValues(new Uint32Array(1))[0];
-  Object.assign(activeRound, roundDeckAt(questions[category.id], activeRound.seed, activeRound.startPosition));
+  Object.assign(activeRound, roundDeckAt(activeRound.items, activeRound.seed, activeRound.startPosition));
   engagement?.startRound(category.id);
   renderQuestion();
 }
@@ -196,16 +227,22 @@ function renderStats() {
 
 function renderQuestion() {
   round.answered = false;
-  rememberQuestion();
+  const question = round.deck[round.index];
+  const finale = question.kind === 'finale';
+  document.querySelector('#choices').hidden = finale;
+  if (!round.daily) rememberQuestion();
   renderStats();
-  document.querySelector('#question-count').textContent = `Question ${round.number}`;
+  document.querySelector('#question-count').textContent = round.daily
+    ? `${round.daily.label} · ${round.number} of ${round.deck.length} · ${finale ? 'Final game' : categories.find(c => c.id === question.kind).singular}`
+    : `Question ${round.number}`;
   reveal.hidden = true;
   for (const button of choices) {
     button.disabled = false;
     button.classList.remove('is-answer', 'is-wrong');
     button.textContent = button.dataset.answer === 'true' ? 'AI' : 'Not AI';
   }
-  renderExample(round.deck[round.index]);
+  if (finale) renderFinale(question);
+  else renderExample(question);
 }
 
 function clearExample() {
@@ -222,7 +259,8 @@ function clearExample() {
 
 function renderExample(question) {
   clearExample();
-  if (round.category.id === 'emails') {
+  const kind = question.kind || round.category.id;
+  if (kind === 'emails') {
     const mail = document.createElement('article');
     mail.className = 'mail';
     mail.innerHTML = '<h2></h2><p class="mail-from"></p><div class="mail-body"></div>';
@@ -238,14 +276,14 @@ function renderExample(question) {
     return;
   }
 
-  const isVideo = round.category.id === 'videos';
-  const isSong = round.category.id === 'songs';
+  const isVideo = kind === 'videos';
+  const isSong = kind === 'songs';
   const media = document.createElement(isVideo ? 'video' : isSong ? 'audio' : 'img');
   media.addEventListener('error', () => {
     if (!example.contains(media) || round.answered) return;
     const message = document.createElement('p');
     message.className = 'media-error';
-    message.textContent = `${round.category.singular} unavailable`;
+    message.textContent = `${categories.find(c => c.id === kind).singular} unavailable`;
     clearExample();
     example.replaceChildren(message);
     for (const button of choices) button.disabled = true;
@@ -275,7 +313,7 @@ function renderExample(question) {
   if (isSong) {
     songPlayer = createSongPlayer(media, question);
     example.append(songPlayer.element);
-  } else if (round.category.id === 'websites') {
+  } else if (kind === 'websites') {
     const shot = document.createElement('div');
     shot.className = 'site-shot';
     shot.innerHTML = '<div class="browser-mock"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div></div>';
@@ -287,7 +325,7 @@ function renderExample(question) {
 }
 
 function renderCredit(question) {
-  const { singular } = round.category;
+  const { singular } = categories.find(c => c.id === question.kind) || round.category;
   const generated = `generated with ${question.tool || 'ChatGPT'} for ${document.title}`;
   source.textContent = question.url ? `${singular} from ` : `${question.title ? `${question.title} ·` : singular} ${generated}`;
   if (!question.url) return;
@@ -317,7 +355,7 @@ function answer(guess) {
   const question = round.deck[round.index];
   const correct = question.ai === guess;
   if (correct) round.score += 1;
-  else round.lives -= 1;
+  else if (!round.daily) round.lives -= 1;
   if (round.lives === 0) engagement?.endRound(true);
   renderStats();
 
@@ -341,9 +379,46 @@ function answer(guess) {
   reveal.scrollIntoView({ block: 'nearest' });
 }
 
+function renderFinale(question) {
+  clearExample();
+  const box = document.createElement('article');
+  box.className = 'finale';
+  box.innerHTML = '<h2></h2><p></p>';
+  box.querySelector('h2').textContent = question.name;
+  box.querySelector('p').textContent = question.prompt;
+  for (const [index, option] of question.options.entries()) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'answer answer-ai';
+    button.textContent = option;
+    button.onclick = () => {
+      if (round.answered) return;
+      round.answered = true;
+      const correct = index === question.correct;
+      if (correct) round.score++;
+      for (const [i, choice] of box.querySelectorAll('button').entries()) {
+        choice.disabled = true;
+        if (i === question.correct) choice.classList.add('is-answer');
+        else if (i === index) choice.classList.add('is-wrong');
+      }
+      renderStats();
+      verdict.textContent = (correct ? 'Correct' : 'Incorrect') + ' · ' + question.options[question.correct];
+      renderCredit(question);
+      next.textContent = 'Results';
+      reveal.hidden = false;
+      next.focus();
+    };
+    box.append(button);
+  }
+  example.append(box);
+}
+
 function finish() {
   const { category, score } = round;
-  round.quip = chooseQuip(score, lastQuip);
+  scoreForm.hidden = Boolean(round.daily);
+  round.quip = round.daily
+    ? (score === round.deck.length ? 'Perfect sweep!' : 'Thanks for playing!') + ' · ' + round.daily.label + ' · ' + score + ' of ' + round.deck.length
+    : chooseQuip(score, lastQuip);
   lastQuip = round.quip;
   clearExample();
   heading.hidden = true;
@@ -367,7 +442,9 @@ function finish() {
 }
 
 function showRoute() {
-  const category = categories.find(({ id }) => window.location.hash === `#${id}`);
+  const category = window.location.hash === '#daily'
+    ? { id: 'daily', name: 'Daily Load', singular: 'Final game' }
+    : categories.find(({ id }) => window.location.hash === `#${id}`);
   if (category) {
     start(category);
     return;
@@ -395,7 +472,7 @@ for (const button of choices) {
 
 next.addEventListener('click', () => {
   if (!round?.answered) return;
-  if (round.lives === 0) {
+  if (round.lives === 0 || (round.daily && round.number === round.deck.length)) {
     finish();
     return;
   }
@@ -404,7 +481,7 @@ next.addEventListener('click', () => {
   if (round.index === round.deck.length) {
     const last = round.deck.at(-1);
     round.pass += 1;
-    round.deck = makeRoundDeck(questions[round.category.id], round.seed, round.pass, last);
+    round.deck = makeRoundDeck(round.items, round.seed, round.pass, last);
     round.index = 0;
   }
   renderQuestion();
@@ -470,5 +547,23 @@ document.querySelector('#save-card').addEventListener('click', event => {
 
 document.querySelector('#replay').addEventListener('click', () => start(round.category));
 window.addEventListener('hashchange', showRoute);
+// Leave an in-progress game intact across midnight. New starts use the new date.
+let displayedDay = dailyIndex();
+function checkDay() {
+  const today = dailyIndex();
+  if (displayedDay === today) return;
+  displayedDay = today;
+  if (!home.hidden) renderDailyTile();
+}
+function scheduleDayCheck() {
+  // Eastern midnight always lands on an exact UTC hour, including DST.
+  const hour = 3600000;
+  window.setTimeout(() => {
+    checkDay();
+    scheduleDayCheck();
+  }, hour - Date.now() % hour);
+}
+scheduleDayCheck();
+document.addEventListener('visibilitychange', checkDay);
 window.addEventListener('focus', () => { if (!home.hidden) refreshSharedBoard(); });
 showRoute();

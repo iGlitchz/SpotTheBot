@@ -7,6 +7,8 @@ const { readFileSync, writeFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 const questions = {};
 runInNewContext(readFileSync('song-catalog.js', 'utf8'), { questions });
+const daily = runInNewContext(readFileSync('daily-catalog.js', 'utf8') + '\ndailyCatalog');
+questions.songs.push(...daily.map(day => day.songs));
 const waves = {};
 for (const { file } of questions.songs) {
   const pcm = execFileSync('ffmpeg', ['-v', 'error', '-i', 'assets/' + file,

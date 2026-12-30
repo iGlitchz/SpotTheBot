@@ -1,0 +1,3 @@
+MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
+
+The videos in this dataset were generated with MiniMax H3 (https://huggingface.co/MiniMaxAI/MiniMax-H3) and the H3 Turbo LoRA (https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora). Every clip is machine generated.

@@ -82,3 +82,10 @@ questions.songs = [
   {"ai": false, "file": "songs/song-107.mp3", "credit": "Dancing With Lightning · Kellee Maize (edited excerpt)", "url": "https://freemusicarchive.org/music/Kellee_Maize/The_5th_Element/01_Dancing_With_Lightning/", "license": "CC BY 4.0"},
   {"ai": true, "file": "songs/song-108.mp3", "credit": "Local Hearts · James E. Petts", "url": "https://archive.org/details/ai-power-ballads", "license": "CC0 1.0"},
 ];
+
+// The player and the shared quiz shuffle use the same artist credit.
+for (const song of questions.songs) {
+  const [title, artist] = song.credit.replace(' (edited excerpt)', '').split(' · ');
+  song.title = title;
+  song.artist = artist;
+}
